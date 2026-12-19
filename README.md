@@ -70,7 +70,7 @@ The run of `16_bench_analysis.py` is recorded in `REPRODUCTION_LOG.md`.
 - The 1 Hz series of the v1 analysis is not stored; it is regenerated with `--correntes fixos`.
 - The online twin ran at 10 Hz, the offline replay at 1 Hz on the derived series; a residual factor of about ×1.10 between the online HR and the replay with the same inputs is **not isolated** (see the paper, Sec. V-B).
 - The processed series of this repository uses the corrected UTC alignment of the reference current; earlier copies of `E10v2_run01_1hz.csv.gz` have a 3-h shift and must not be used.
-- Frozen configuration files keep their original text, including the paths and account names that were written when they were hashed (`config/converter.yaml`, `twin/config_gemeo.yaml`, the run manifest).
+- Frozen configuration files keep their original text, because they were hashed that way (`config/converter.yaml`, `twin/config_gemeo.yaml`, the run manifest). The Windows user name in the LTspice paths of `config/converter.yaml` is that of the authors' analysis PC. The name `pedro` that appears as `operador` in the run manifest and as the Linux account of the Raspberry Pi is **not the operator of the experiment**: it is the account name created during the first installation of the Pi and was kept so that the recorded hashes remain valid. The experiment was operated by the first author (see `operador` in `twin/config_gemeo.yaml`).
 
 ## Citation and license
 
