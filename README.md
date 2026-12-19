@@ -4,8 +4,7 @@ Code, configuration, hashes and results behind the paper
 *"Verifying an Edge-Deployed Reliability Digital Shadow of a DC–DC Converter from Six Low-Rate IoT Channels: A 120-Hour Physical Evaluation"*
 (Cassimo, Kofuji, Ufuene, Gamero, Silva, Silva).
 
-> **Status: prepared for publication, not yet public.** License, DOI and public release are decided by the authors
-> (see `PUBLICATION_CHECKLIST.md`). *Resumo em português:* pacote do repositório do artigo; os dados brutos grandes ficam no Zenodo, aqui ficam código, configuração, hashes e resultados.
+> **Status:** public release for the paper above. The large raw files (about 1 GB, listed in `data/ZENODO_FILES.csv`) are being deposited on Zenodo; the DOI will be added here and in `CITATION.cff`. License: to be added by the authors. *Resumo em português:* pacote do repositório do artigo; os dados brutos grandes ficam no Zenodo, aqui ficam código, configuração, hashes e resultados.
 
 ## What is here and what is not
 
