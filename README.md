@@ -1,10 +1,10 @@
-# RDT-Cond — data and code for the 120-hour E10 evaluation (IEEE LatinIoT 2027 submission)
+# RDT-Cond — data and code for the 120-hour E10 evaluation
 
 Code, configuration, hashes and results behind the paper
 *"Verifying an Edge-Deployed Reliability Digital Shadow of a DC–DC Converter from Six Low-Rate IoT Channels: A 120-Hour Physical Evaluation"*
 (Cassimo, Kofuji, Ufuene, Gamero, Silva, Silva).
 
-> **Status:** public release for the paper above. The large raw files (about 1 GB, listed in `data/ZENODO_FILES.csv`) are being deposited on Zenodo; the DOI will be added here and in `CITATION.cff`. License: MIT (see `LICENSE`). *Resumo em português:* pacote do repositório do artigo; os dados brutos grandes ficam no Zenodo, aqui ficam código, configuração, hashes e resultados.
+> **Status:** the large raw files (about 1 GB, listed in `data/ZENODO_FILES.csv`) are being deposited on Zenodo; the DOI will be added here and in `CITATION.cff`. License: MIT (see `LICENSE`). *Resumo em português:* pacote do repositório do artigo; os dados brutos grandes ficam no Zenodo, aqui ficam código, configuração, hashes e resultados.
 
 ## What is here and what is not
 
