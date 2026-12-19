@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this data or code, please cite the paper and this repository."
+title: "RDT-Cond E10: data and code for the 120-hour evaluation of an edge-deployed reliability digital shadow"
+type: dataset
+authors:
+  - {family-names: Cassimo, given-names: Andras Horacio, affiliation: "Polytechnic School, University of São Paulo"}
+  - {family-names: Kofuji, given-names: Sergio Takeo, affiliation: "Polytechnic School, University of São Paulo"}
+  - {family-names: Ufuene, given-names: Ernesto, affiliation: "Polytechnic School, University of São Paulo"}
+  - {family-names: Gamero, given-names: Vanessa, affiliation: "Polytechnic School, University of São Paulo"}
+  - {family-names: Silva, given-names: Anderson A. A., affiliation: "IPT, Brazil"}
+  - {family-names: Silva, given-names: Flávio de Oliveira, affiliation: "University of Minho, Portugal"}
+date-released: "YYYY-MM-DD"   # fill in at release
+doi: "TO-BE-ADDED"            # Zenodo DOI
+license: "TO-BE-CHOSEN"

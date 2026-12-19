@@ -1,0 +1,74 @@
+{
+ "V1_byte_alterado": {
+  "hash_igual": false
+ },
+ "V1_original_faltantes_gaps_unicas": [
+  0,
+  1,
+  38380
+ ],
+ "V1_37_quadros_removidos_faltantes_gaps_unicas": [
+  37,
+  2,
+  38343
+ ],
+ "V2_config_sem_bloco_calibracao": {
+  "hash_igual": false,
+  "tem_calibracao": false
+ },
+ "V2_grade_modelo_antigo": {
+  "hash_igual": false,
+  "sha_nova": "52a8ca5e9d0ff4aa",
+  "sha_antiga": "3a35f9b050be6624"
+ },
+ "V4": {
+  "inclinacao_real_da_razao_calibrada_por_C_sem_injecao": -0.025172581670954586,
+  "injecoes": {
+   "0 (sem falha)": {
+    "inclinacao_por_C": -0.025172581670954586,
+    "ic95": [
+     -0.02638407800506064,
+     -0.024007091762826546
+    ],
+    "detectada_ic_exclui_zero": true
+   },
+   "20 ppm/°C (limite da ficha)": {
+    "inclinacao_por_C": -0.025152834738316473,
+    "ic95": [
+     -0.0266207456587186,
+     -0.024109082971205877
+    ],
+    "detectada_ic_exclui_zero": true
+   },
+   "0,1 %/°C": {
+    "inclinacao_por_C": -0.024185235039043778,
+    "ic95": [
+     -0.025169914050589368,
+     -0.023133453873692453
+    ],
+    "detectada_ic_exclui_zero": true
+   },
+   "0,5 %/°C": {
+    "inclinacao_por_C": -0.020235848511400523,
+    "ic95": [
+     -0.021575971389204557,
+     -0.0192856506071277
+    ],
+    "detectada_ic_exclui_zero": true
+   },
+   "2,5 %/°C (observado, sem calibração)": {
+    "inclinacao_por_C": -0.0004889158731840514,
+    "ic95": [
+     -0.0016427144800287275,
+     0.0006984266043971629
+    ],
+    "detectada_ic_exclui_zero": false
+   }
+  },
+  "variacao_relativa_da_referencia_%": 0.36,
+  "faixa_Tamb_C": [
+   22.5625,
+   25.75
+  ]
+ }
+}

@@ -1,0 +1,89 @@
+# Configuração congelada da validação física mínima (Roteiro E09/E10 rev4, "Operação contínua").
+# Congelada ANTES da observação dos dados de bancada (Roteiro, Seção 26): não alterar depois do início do E10.
+# Qualquer mudança posterior vira divergência em metadata/E09_E10_decisions.csv e análise secundária declarada.
+versao: E09E10-rev5-v2        # v2 (2026-11-12): fatores de calibração das correntes (bloco calibracao); v1 = Procedimento de aquisição
+congelado_em: 2026-10-07
+
+dut:
+  dut_id: DUT01
+  vin_v: 48.0                 # RD6018
+  limite_corrente_a: 0.50     # RD6018 (Roteiro, Seção 9)
+  rload_ohm: 228.0            # Atorch em CR (ou resistor equivalente, resistência a frio medida)
+  fsw_hz: 100000
+  duty: 0.45
+  aux_v: 12.0                 # driver IR2101S
+  l1: "2x MGS DR10121000 em paralelo"   # ALTERAÇÃO 2026-11-05 (antes de qualquer dado de E09/E10; divergência L1_par_DR10121000_2026_11_05)
+  l1_nominal_h: 50.0e-6      # 100 uH +-10 % cada (catalogo MGS, 1 kHz); simulacoes seguem com 47 uH de projeto
+  l1_efetivo_h: 54.8e-6      # deduzido da razao 39,9/48 V com CR 228 ohm (modelo DCM com perdas); substituir por medida LC se houver
+  l1_dcr_nominal_ohm: 0.0725  # catalogo MGS (0,145 ohm por peca); valor adotado como DCR0 de bancada (dcr0_catalogo_ohm abaixo)
+
+aquisicao:
+  taxa_hz: 10                 # firmware; registro bruto oficial (Roteiro, Seção 10)
+  canais: [vin_v, iin_a, vout_v, iout_a, tcase_c, tamb_c]
+  derivado_1hz: mediana       # mediana de cada segundo (Seção 10)
+  janela_estatisticas_s: 60   # média, desvio-padrão, mínimo, máximo, mediana e nº de amostras válidas
+  fuso: America/Sao_Paulo     # ALTERAÇÃO 2026-11-11 (Procedimento de aquisição): host_time_iso em UTC "Z"; análise em horário local
+  multirate: "INA228 10 Hz; MAX31856 ~10 Hz (contínuo, 60 Hz); DS18B20 1 Hz retido (tamb_age_ms)"   # Procedimento, Seção 3
+
+calibracao:                     # ALTERAÇÃO 2026-11-12 (antes de qualquer dado de E09/E10 válido; divergência calibracao_iout_iin_owon_2026_11_12_tarde)
+                                # I_corrigida = k × I_INA228, aplicada só na análise; os brutos ficam intocados (colunas *_bruto no processado)
+  referencia: "OWON B33+ em série, mA DC, ±(0,8 % + 2 d); média de 30 s a 1 Hz; já descontadas as derivações R17 (entrada) e LED3 (saída)"
+  k_iin: 0.8570                 # INA228 nº1 (0x40): OWON 0,15130 A ÷ INA 0,17654 A
+  k_iout: 0.8758                # INA228 nº2 (0x41): OWON 0,17578 A ÷ INA 0,20070 A (repete 0,875 da sessão anterior)
+  incerteza_rel: 0.008          # incerteza do OWON na faixa mA (propagada nos resultados de potência e eficiência)
+  data: 2026-11-12
+
+arquivos:
+  dir_raw: data/experimental/raw
+  padrao_e09: E09CONT_*_run{run:02d}_day*_raw.csv
+  padrao_e10: E10LONG_*_run{run:02d}_day*_raw.csv
+  registro_hash: data/experimental/raw/raw_files.csv
+
+e10:
+  duracao_minima_h: 72        # Tabela 5 do roteiro
+  duracao_alvo_h: 120
+  duracao_preferivel_h: 168
+  fase_analise: LONGRUN
+  descartar_inicio_min: 15     # transitório térmico inicial (≈ 5 constantes de tempo a priori de 44 s, com folga)
+
+auditoria:
+  lacunas_s: [1, 10, 60, 600]   # Seção 22, item 7
+  gap_s: 0.2                    # ALTERAÇÃO 2026-11-11: gap = Δt > 200 ms (Procedimento de aquisição, Seção 21)
+
+mascara_eletrica:               # Seção 23: condição elétrica estável ao redor das medianas
+  vin_tol_rel: 0.01
+  iout_tol_rel: 0.02
+
+frio_quente:                    # Seção 25
+  q_frio: 0.25
+  q_quente: 0.75
+
+ekf:                            # Seção 28: mesmos código e parâmetros da campanha computacional
+  dt_s: 1.0                     # o pipeline analítico usa o derivado de 1 Hz, como no E08
+  q_param: auto                 # results/logs/E08_tuning.json
+  hr_ic95_amostras: 200
+  hr_ic95_passo_s: 60           # intervalo do HR calculado a cada minuto (custo da amostragem)
+
+seguranca:
+  tcase_aborto_c: 70            # limite operacional de aborto (Seção 9); não é objetivo térmico
+
+e09:                            # critérios objetivos da liberação E09 → E10 (Roteiro, Seção 15)
+  janela_baseline_min: 10       # estatísticas nos últimos 10 min com carga
+  fonte_limite_frac: 0.95       # "fonte não entra em limitação": Iin < 95 % do limite configurado
+  vout_cv_max: 0.01             # "Vout estável": coeficiente de variação na janela
+  iout_tol_rel: 0.05            # "Iout compatível com 228 Ω": |Iout − Vout/RLOAD| / (Vout/RLOAD)
+  tcase_inclinacao_max_c_min: 0.05   # "Tcase tende a estabilizar": inclinação na janela
+  tamb_plausivel_c: [10, 40]
+
+e09d:                           # ACRÉSCIMO 2026-10-31 (antes de qualquer dado de bancada; divergência registrada):
+                                # degradação imposta e conhecida, com a configuração ampliada (⟨V_L⟩ e ripple)
+  padrao: E09DEGR_*_run{run:02d}_day*_raw.csv
+  bancada_dir: data/experimental/bancada            # BANCADA_<data>.csv do edge_bancada.py (ripple do osciloscópio)
+  marcador: "E09D"              # notas do painel: "E09D BASE", "E09D DCR +0.0100", "E09D ESR +0.0100" (R_add = valor NOMINAL do resistor, Ω; tolerância ≤ 1 %)
+  janela_final_min: 10          # estatísticas nos últimos 10 min de cada degrau, com o conversor ligado
+  dcr0_medida_ohm: null         # medição dispensada pelo autor (2026-11-07, ref_DCR0_ESR0_catalogo_2026_11_07); se medir, preencher aqui
+  esr0_medida_ohm: null         # idem (sem LCR); se medir, preencher aqui
+  dcr0_catalogo_ohm: 0.0725     # referência adotada: catálogo MGS, 0,145 Ω por peça, 2 em paralelo (= DCR0 do EKF)
+  esr0_catalogo_ohm: 0.075      # referência adotada: Chemi-Con LXF50VB181M10X20LL, base LTspice (= ESR0 do EKF)
+  criterio_salto_rel: 0.30      # o salto estimado deve ficar a ±30 % de R_add (decidido antes dos dados)
+  rf_total_ohm: 14700           # RF1 + RF2 do filtro (4,7 kΩ + 10 kΩ): perda extra V_L,rms²/RF no balanço (relatada)

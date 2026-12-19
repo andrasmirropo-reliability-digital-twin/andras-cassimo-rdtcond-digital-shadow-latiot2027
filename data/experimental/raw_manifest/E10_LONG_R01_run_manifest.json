@@ -1,0 +1,130 @@
+{
+ "run_id": "E10_LONG_R01",
+ "data_inicio": "2026-11-13T01:56:01.991Z",
+ "data_fim": "2026-11-18T18:23:15.857Z",
+ "operador": "pedro",
+ "firmware_version": "rdtcond-esp32-1.4.0",
+ "firmware_build": "Nov 12 2026 00:09:57",
+ "firmware_hash": "4244dc0e1cc04f30efe61cd7c1f8fa0bb2edd149392e8f3849972fe61f1ab16f",
+ "DUT_id": "DUT01",
+ "INA228_1_id": "0x40 (Vin/Iin)",
+ "INA228_2_id": "0x41 (Vout/Iout)",
+ "INA228_3_id": "0x44 (<V_L>, configuração ampliada)",
+ "shunt_1_ohm": "0.0150",
+ "shunt_2_ohm": "0.0150",
+ "shunt_medido_ohm": {
+  "shunt_1": null,
+  "shunt_2": null
+ },
+ "INA228_config": "vbusct5,vshct5,avg2;rshunt_in=0.0150;rshunt_out=0.0150;ok_in=1;ok_out=1",
+ "calibracao": "vin(1.000000,0.000000);iin(1.000000,0.000000);vout(1.000000,0.000000);iout(1.000000,0.000000);tc1_o=0.0000;tc2_o=0.0000",
+ "MAX31856_config": "tipo K, contínuo, rejeição 60 Hz, detecção de termopar aberto; i2c:40,41,44,;ds18b20_n:1;max1_cr1:0x03;max1_cr0:0x90",
+ "DS18B20_resolution": "12 bits, conversão a 1 Hz, último valor válido retido (tamb_age_ms)",
+ "sensores_no_boot": "max31856_tc1:1;max31856_tc2:0;ds18b20:1",
+ "config_sensores": "max31856:tipoK,continuo,filtro60Hz,deteccao_aberto;ds18b20:12bit,1Hz,retem_ultimo_valido;ina228:continuo,adcrange0;frame_ms=100",
+ "taxa_quadro_hz": 10.0,
+ "PWM_frequency_hz": 100000,
+ "PWM_duty": 0.45,
+ "Vin_setpoint": 48.0,
+ "current_limit": 0.5,
+ "Rload_nominal": 228.0,
+ "Rload_measured": null,
+ "arquivo_raw": [
+  "E10LONG_20261112_run01_day01_raw.csv",
+  "E10LONG_20261112_run01_day02_raw.csv",
+  "E10LONG_20261112_run01_day03_raw.csv",
+  "E10LONG_20261112_run01_day04_raw.csv",
+  "E10LONG_20261112_run01_day05_raw.csv",
+  "E10LONG_20261112_run01_day06_raw.csv",
+  "E10LONG_20261112_run01_day07_raw.csv"
+ ],
+ "SHA256_raw": {
+  "E10LONG_20261112_run01_day01_raw.csv": "ee3ad2b91c3c1cfde7cee5e18a32cfc4be62f862005438b86be29a8262b34cf9",
+  "E10LONG_20261112_run01_day02_raw.csv": "1d09ee475f13928cf7d50320a8e2a921b4319552bfec6cbebbfeeb6fb58811d2",
+  "E10LONG_20261112_run01_day03_raw.csv": "faa112636e1a7747f92ea78175c9e2cac76a29e7ad698154673a2bd6ad4bbcd8",
+  "E10LONG_20261112_run01_day04_raw.csv": "ef1d7a91f9a0028c4f246ddbbed52edf5f34863e34e3d56f3a6517f88bd32c32",
+  "E10LONG_20261112_run01_day05_raw.csv": "6bbc587af60ce5f2996bcd49a83f3f0c3b29b0185505da3a2fb94aff5a05f39e",
+  "E10LONG_20261112_run01_day06_raw.csv": "786e0a4d463d4d76dd2dcfbbb1419f1146b1c90cd843ef7be993f5b0ef7b1f49",
+  "E10LONG_20261112_run01_day07_raw.csv": "eeef7fb4ee4f3eb4ad1743f62be2711e42127ff7132e338a2db62901f4f153aa"
+ },
+ "arquivos": [
+  {
+   "arquivo": "E10LONG_20261112_run01_day01_raw.csv",
+   "sha256": "ee3ad2b91c3c1cfde7cee5e18a32cfc4be62f862005438b86be29a8262b34cf9",
+   "size_bytes": 4942776,
+   "n_linhas": 38394,
+   "n_amostras": 38380,
+   "host_time_inicio": "2026-11-13T01:56:01.991Z",
+   "host_time_fim": "2026-11-13T02:59:59.908Z",
+   "backup": null
+  },
+  {
+   "arquivo": "E10LONG_20261112_run01_day02_raw.csv",
+   "sha256": "1d09ee475f13928cf7d50320a8e2a921b4319552bfec6cbebbfeeb6fb58811d2",
+   "size_bytes": 112062849,
+   "n_linhas": 863993,
+   "n_amostras": 863981,
+   "host_time_inicio": "2026-11-13T03:00:00.009Z",
+   "host_time_fim": "2026-11-14T02:59:59.930Z",
+   "backup": null
+  },
+  {
+   "arquivo": "E10LONG_20261112_run01_day03_raw.csv",
+   "sha256": "faa112636e1a7747f92ea78175c9e2cac76a29e7ad698154673a2bd6ad4bbcd8",
+   "size_bytes": 113471226,
+   "n_linhas": 863974,
+   "n_amostras": 863962,
+   "host_time_inicio": "2026-11-14T03:00:00.030Z",
+   "host_time_fim": "2026-11-15T02:59:59.957Z",
+   "backup": null
+  },
+  {
+   "arquivo": "E10LONG_20261112_run01_day04_raw.csv",
+   "sha256": "ef1d7a91f9a0028c4f246ddbbed52edf5f34863e34e3d56f3a6517f88bd32c32",
+   "size_bytes": 113537709,
+   "n_linhas": 863971,
+   "n_amostras": 863959,
+   "host_time_inicio": "2026-11-15T03:00:00.057Z",
+   "host_time_fim": "2026-11-16T02:59:59.994Z",
+   "backup": null
+  },
+  {
+   "arquivo": "E10LONG_20261112_run01_day05_raw.csv",
+   "sha256": "6bbc587af60ce5f2996bcd49a83f3f0c3b29b0185505da3a2fb94aff5a05f39e",
+   "size_bytes": 113638316,
+   "n_linhas": 863976,
+   "n_amostras": 863964,
+   "host_time_inicio": "2026-11-16T03:00:00.123Z",
+   "host_time_fim": "2026-11-17T02:59:59.938Z",
+   "backup": null
+  },
+  {
+   "arquivo": "E10LONG_20261112_run01_day06_raw.csv",
+   "sha256": "786e0a4d463d4d76dd2dcfbbb1419f1146b1c90cd843ef7be993f5b0ef7b1f49",
+   "size_bytes": 113571281,
+   "n_linhas": 863976,
+   "n_amostras": 863962,
+   "host_time_inicio": "2026-11-17T03:00:00.066Z",
+   "host_time_fim": "2026-11-18T02:59:59.897Z",
+   "backup": null
+  },
+  {
+   "arquivo": "E10LONG_20261112_run01_day07_raw.csv",
+   "sha256": "eeef7fb4ee4f3eb4ad1743f62be2711e42127ff7132e338a2db62901f4f153aa",
+   "size_bytes": 72532493,
+   "n_linhas": 553936,
+   "n_amostras": 553924,
+   "host_time_inicio": "2026-11-18T03:00:00.027Z",
+   "host_time_fim": "2026-11-18T18:23:15.857Z",
+   "backup": null
+  }
+ ],
+ "fotografias": [],
+ "contadores": {
+  "amostras": 4912132,
+  "com_flag": 5,
+  "lacunas_sample_seq": 5,
+  "reinicios_esp32": 0
+ },
+ "observacao": "campos null são preenchidos à mão (shunt medido, Rload medida, fotografias); a ponte preserva o que já estiver no arquivo"
+}

@@ -1,0 +1,162 @@
+{
+ "gerado_em": "2026-12-17T20:56:58.489098+00:00",
+ "metodo": "bootstrap de blocos móveis (blocos contíguos, com reposição)",
+ "estatistica": "mediana(quente) − mediana(frio), limiares fixos Q25/Q75 de T_amb na condição estável",
+ "Q25_tamb_c": 23.0,
+ "Q75_tamb_c": 24.375,
+ "n_estavel_1hz": 431133,
+ "n_frio": 113934,
+ "n_quente": 118893,
+ "B": 2000,
+ "semente": 20261120,
+ "resultado": {
+  "blocos_1h": {
+   "n_blocos": 120,
+   "replicas_validas": 2000,
+   "tamb_c": {
+    "dif_observada": 1.84375,
+    "ic95": [
+     1.6875,
+     2.0
+    ],
+    "fracao_replicas_dif_positiva": 1.0
+   },
+   "tcase_c": {
+    "dif_observada": 1.8085500000000003,
+    "ic95": [
+     1.71874875,
+     1.9140499999999996
+    ],
+    "fracao_replicas_dif_positiva": 1.0
+   },
+   "tj_est_c": {
+    "dif_observada": 1.815827525754056,
+    "ic95": [
+     1.7189718044369995,
+     1.9260190513939723
+    ],
+    "fracao_replicas_dif_positiva": 1.0
+   },
+   "hr": {
+    "dif_observada": 0.06754691332214624,
+    "ic95": [
+     0.03649242524688832,
+     0.08382230348366354
+    ],
+    "fracao_replicas_dif_positiva": 1.0
+   }
+  },
+  "blocos_3h": {
+   "n_blocos": 40,
+   "replicas_validas": 2000,
+   "tamb_c": {
+    "dif_observada": 1.84375,
+    "ic95": [
+     1.625,
+     2.125
+    ],
+    "fracao_replicas_dif_positiva": 1.0
+   },
+   "tcase_c": {
+    "dif_observada": 1.8085500000000003,
+    "ic95": [
+     1.6719000000000008,
+     2.0117499999999993
+    ],
+    "fracao_replicas_dif_positiva": 1.0
+   },
+   "tj_est_c": {
+    "dif_observada": 1.815827525754056,
+    "ic95": [
+     1.6738093073101223,
+     2.0277328170820224
+    ],
+    "fracao_replicas_dif_positiva": 1.0
+   },
+   "hr": {
+    "dif_observada": 0.06754691332214624,
+    "ic95": [
+     0.008894457390232235,
+     0.08853891436833543
+    ],
+    "fracao_replicas_dif_positiva": 0.992
+   }
+  },
+  "blocos_6h": {
+   "n_blocos": 20,
+   "replicas_validas": 2000,
+   "tamb_c": {
+    "dif_observada": 1.84375,
+    "ic95": [
+     1.625,
+     2.1875
+    ],
+    "fracao_replicas_dif_positiva": 1.0
+   },
+   "tcase_c": {
+    "dif_observada": 1.8085500000000003,
+    "ic95": [
+     1.6718500000000027,
+     2.11334875
+    ],
+    "fracao_replicas_dif_positiva": 1.0
+   },
+   "tj_est_c": {
+    "dif_observada": 1.815827525754056,
+    "ic95": [
+     1.675718448203923,
+     2.1245955303232593
+    ],
+    "fracao_replicas_dif_positiva": 1.0
+   },
+   "hr": {
+    "dif_observada": 0.06754691332214624,
+    "ic95": [
+     -0.011279968043698093,
+     0.09097668065347378
+    ],
+    "fracao_replicas_dif_positiva": 0.9535
+   }
+  },
+  "blocos_12h": {
+   "n_blocos": 10,
+   "replicas_validas": 1982,
+   "tamb_c": {
+    "dif_observada": 1.84375,
+    "ic95": [
+     1.5625,
+     2.1875
+    ],
+    "fracao_replicas_dif_positiva": 1.0
+   },
+   "tcase_c": {
+    "dif_observada": 1.8085500000000003,
+    "ic95": [
+     1.4608999999999988,
+     2.1210500000000003
+    ],
+    "fracao_replicas_dif_positiva": 1.0
+   },
+   "tj_est_c": {
+    "dif_observada": 1.815827525754056,
+    "ic95": [
+     1.451081431305664,
+     2.1296828790525755
+    ],
+    "fracao_replicas_dif_positiva": 1.0
+   },
+   "hr": {
+    "dif_observada": 0.06754691332214624,
+    "ic95": [
+     -0.02281274415740448,
+     0.09459937488212049
+    ],
+    "fracao_replicas_dif_positiva": 0.8990918264379415
+   }
+  }
+ },
+ "nota": "variabilidade temporal da estimativa central; a incerteza de modelo do HR não está incluída",
+ "entrada": {
+  "data/experimental/processed/E10v2_run01_1hz.csv.gz": "28823a8870009098ba3778948f7004a7b745634ce49992022177f906acd19d5c"
+ }
+}

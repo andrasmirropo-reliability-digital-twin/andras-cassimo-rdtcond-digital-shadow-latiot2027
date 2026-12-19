@@ -1,0 +1,97 @@
+# Configuração nominal do DUT — E03
+# status: E03-v2 (2026-11-06): L1 trocado pelo par 2 × MGS DR10121000 em paralelo, o mesmo da bancada.
+#   Congelado em 2026-11-06 após o preflight v2 (results/logs/E03_preflight.json: Vout 40,680 V, η 97,73 %). E03-v1 (L1 Bourns SDE0604A-470M,
+#   47 µH / 0,258 Ω, congelado em 2026-10-01) fica registrado em metadata/E09_E10_decisions.csv
+#   (modelo_v2_L1_MGS_2026_11_06) e nos resultados arquivados em results/v1_L47uH/.
+# Alterar qualquer parâmetro exige nova model_version e novo preflight.
+# Cada parâmetro registra: valor usado no netlist, fonte e observação.
+# Classe de evidência dos resultados derivados desta configuração: DS (simulação).
+status: frozen
+frozen_on: "2026-11-06"   # E03-v2; E03-v1 congelado em 2026-10-01
+preflight_report: "results/logs/E03_preflight.json"
+preflight_script: "scripts/09_preflight_nominal.py"
+model_version: "E03-v2"
+netlist: "buck6/conversor buck E03_preflight_v2.net"
+netlist_origin: "cópia do E03_preflight_v1.net com .param L e .param RDCR do par MGS; circuito idêntico (v1 derivado de buck6/conversor buck.net, LTspice 26.0.1)"
+simulator: "LTspice 26.0.1 for Windows"
+measurement_authority: >-
+  As diretivas .meas do netlist falham no LTspice 26.0.1 quando .tran usa tempo inicial de
+  gravação (280 ms): o .raw grava o tempo relativo (Offset = 0,28 s) e as janelas FROM/TO
+  absolutas ficam fora dos dados. As métricas oficiais do E03 são calculadas por
+  scripts/09_preflight_nominal.py a partir do .raw, aplicando o Offset do cabeçalho.
+
+operation:
+  vin_v:          {value: 48.0,   source: "dissertação Tab. exp_conversor_buck; netlist .param Vin"}
+  duty:           {value: 0.45,   source: "netlist Vg PULSE Ton=4.5u, T=10u"}
+  fsw_hz:         {value: 100000, source: "netlist Vg PULSE período 10u"}
+  rload_ohm:      {value: 228.0,  source: "dissertação; netlist .param RLOAD"}
+  tamb_c:         {value: 25.0,   source: "dissertação (temperatura de referência); netlist .temp 25"}
+  control:        {value: "malha aberta (PWM fixo)", source: "netlist: Vg PULSE sem realimentação"}
+
+components:
+  mosfet:
+    part: "Vishay IRF530"
+    spice_model: "IRF530 (LTspice standard.mos: VDMOS, Ron=160m, Vds=100, mfg=International_Rectifier — modelo não é do fabricante Vishay)"
+    vds_max_v:       {value: 100,  source: "buck6/irf530.pdf"}
+    rds_on_ohm:      {value: 0.16, source: "buck6/irf530.pdf", note: "valor MÁXIMO a VGS=10 V, ID=8,4 A, 25 °C; não é típico"}
+    rth_ja_k_per_w:  {value: 62,   source: "buck6/irf530.pdf"}
+    rth_jc_k_per_w:  {value: 1.7,  source: "buck6/irf530.pdf"}
+    tj_max_c:        {value: 175,  source: "dissertação; conferir em buck6/irf530.pdf"}
+  diode:
+    part: "MBR20100CT"
+    decision: "confirmado pelo autor em 2026-10-01 como peça física do DUT (substitui MBR2060CT citado na dissertação)"
+    spice_model: "MBR20100CT (LTspice standard.dio: mfg=OnSemi, Vpk=100, Iave=10, Schottky)"
+    vrrm_v:          {value: 100,  source: "buck6/MBR2060CT.PDF (datasheet da família MBR2060CT–MBR20100CT)"}
+    if_av_a:         {value: 10,   source: "buck6/MBR2060CT.PDF"}
+    ifrm_a:          {value: 20,   source: "buck6/MBR2060CT.PDF"}
+    ifsm_a:          {value: 150,  source: "buck6/MBR2060CT.PDF"}
+    rth_jc_k_per_w:  {value: 2.0,  source: "buck6/MBR2060CT.PDF"}
+    rth_ja_k_per_w:  {value: 60,   source: "buck6/MBR2060CT.PDF (Thermal Characteristics: RθJA = 60 °C/W)"}
+    tj_max_c:        {value: 150,  source: "buck6/MBR2060CT.PDF"}
+  inductor:
+    part: "2 × MGS Eletrônica DR10121000 em paralelo (série PHT 10×12, carretel de ferrite aberto, PTH)"
+    replaces: "E03-v1: Bourns SDE0604A-470M (47 µH ±20 %, DCR 0,258 Ω típ./0,37 Ω máx., Isat 0,9 A). Trocado em 2026-11-06 para o modelo ficar igual ao DUT de bancada (o toroide genérico de 47 µH perdia energia no núcleo a 100 kHz; diagnóstico em metadata/E09_E10_decisions.csv)"
+    datasheet: "catálogo MGS série 10X12 (https://www.ic-components.nz/files/5f/DR1012001K.pdf), linha DR10121000"
+    modeling: "par ideal em paralelo, sem acoplamento mútuo (indutores afastados ≥ 2 cm na placa): L = L_peça/2, DCR = DCR_peça/2, corrente = 2 × corrente da peça"
+    l_h:             {value: 50.0e-6, source: "catálogo MGS: 100 µH por peça; netlist .param L"}
+    tolerance_pct:   {value: 10,   source: "catálogo MGS (10 % para 68 µH e acima)"}
+    test_condition:  {value: "1 kHz / 1 Vdc", source: "catálogo MGS ('Medidas: 1kHz x 1Vdc')"}
+    dcr_typ_ohm:     {value: 0.0725, source: "catálogo MGS: 0,145 Ω por peça; netlist .param RDCR", note: "o catálogo dá um só valor de DCR (sem típico/máximo)"}
+    dcr_max_ohm:     {value: null, source: "não publicado pela MGS"}
+    irms_max_a:      {value: 3.2,  source: "catálogo MGS: 'Corrente' 1,6 A por peça"}
+    isat_a:          {value: 3.2,  source: "catálogo MGS: 'Corrente' 1,6 A por peça", note: "a MGS publica uma só corrente nominal, sem definir saturação; usada como limite de pico"}
+    srf_mhz:         {value: null, source: "não publicado pela MGS"}
+    bench_measured:
+      l_h_efetivo: {value: 54.8e-6, source: "deduzido da razão 39,9/48 V com CR 228 Ω (2026-11-05); não é medida direta"}
+      dcr_ohm:     {value: null, source: "a medir a 4 fios (config/bench_e09_e10.yaml: dcr0_medida_ohm)"}
+  capacitor:
+    part: "Chemi-Con LXF50VB181M10X20LL"
+    c_f:             {value: 180.0e-6, source: "LTspice 26.0.1 standard.cap, registro Chemi-Con LXF50VB181M10X20LL (fonte secundária: base de componentes do simulador)"}
+    v_rated_v:       {value: 50,   source: "LTspice 26.0.1 standard.cap, registro Chemi-Con LXF50VB181M10X20LL (fonte secundária: base de componentes do simulador)"}
+    esr_ohm:         {value: 0.075, source: "LTspice 26.0.1 standard.cap, registro Chemi-Con LXF50VB181M10X20LL (fonte secundária: base de componentes do simulador)", note: "condição de medição (frequência/temperatura) não informada na base"}
+    iripple_a:       {value: 0.945, source: "LTspice 26.0.1 standard.cap, registro Chemi-Con LXF50VB181M10X20LL (fonte secundária: base de componentes do simulador)", note: "Irms da base LTspice; frequência/temperatura não informadas; dissertação atribui a 100 kHz"}
+    tmax_c:          {value: 105,  source: "dissertação", note: "não verificado em documento do fabricante"}
+    removed_from_table:
+      decision: "2026-10-01 — retirados da tabela de componentes por ausência de fonte documental; não usados no modelo nominal"
+      iripple_120hz_a: 0.378
+      rth_jc_k_per_w: 2.0
+      rth_ja_k_per_w: 60
+      follow_up: "resistência térmica do capacitor tratada no E05 (método documentado, hipótese declarada) e identificada na bancada (E09)"
+  shunts:
+    r4_input_ohm:    {value: 0.05, source: "netlist R4"}
+    r6_source_ohm:   {value: 0.01, source: "netlist R6"}
+    r1_load_return_ohm: {value: 0.05, source: "netlist R1"}
+
+external_sources:
+  - {path: "C:/Users/andras/AppData/Local/LTspice/lib/cmp/standard.cap", sha256: "e469f0856c3aefa3e47fef9d509c5c209b630f30e69f722fd63d7db9b53b3e38", note: "base de componentes LTspice 26.0.1"}
+  - {path: "C:/Users/andras/AppData/Local/LTspice/lib/cmp/standard.dio", sha256: "696d34dfe538966c80cfe1da259c1043f408777be79f59e4f1c47d82f3af320a"}
+  - {path: "C:/Users/andras/AppData/Local/LTspice/lib/cmp/standard.ind", sha256: "598f91845aed52b733fe3095456e50351d699ff3e64dbe7abc5556b6fcdc7182"}
+  - {path: "C:/Users/andras/AppData/Local/LTspice/lib/cmp/standard.mos", sha256: "f39c5119538391e01130560f9e303c260a8fd05e882a0518b261ad00431d0d5c"}
+
+preflight:
+  window_s: [0.290, 0.300]
+  stationarity_max_drift_pct: 0.1
+  energy_c1_max_frac_of_pin: 0.01
+  loss_balance_max_frac_of_losses: 0.05
+  fsw_tolerance_frac: 0.01
+  conduction_threshold_frac_of_peak: 0.05

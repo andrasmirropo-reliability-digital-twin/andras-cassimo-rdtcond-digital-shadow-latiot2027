@@ -1,0 +1,10 @@
+{
+ "n_gaps_200ms": 27,
+ "n_meia_noite": 5,
+ "frames_perdidos_seq_meia_noite": 0,
+ "frames_perdidos_seq_outros": 0,
+ "maior_gap_s": 6.786,
+ "n_gap_gt1s": 10,
+ "soma_gap_gt1s": 35.336,
+ "rate_efetiva_hz": 9.999604470544291
+}

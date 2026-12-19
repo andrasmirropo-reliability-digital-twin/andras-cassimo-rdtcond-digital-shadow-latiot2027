@@ -1,0 +1,17 @@
+file,size_bytes,sha256,what
+E10LONG_20261112_run01_day01_raw.csv,4942776,ee3ad2b91c3c1cfde7cee5e18a32cfc4be62f862005438b86be29a8262b34cf9,raw E10 daily file (Zenodo)
+E10LONG_20261112_run01_day02_raw.csv,112062849,1d09ee475f13928cf7d50320a8e2a921b4319552bfec6cbebbfeeb6fb58811d2,raw E10 daily file (Zenodo)
+E10LONG_20261112_run01_day03_raw.csv,113471226,faa112636e1a7747f92ea78175c9e2cac76a29e7ad698154673a2bd6ad4bbcd8,raw E10 daily file (Zenodo)
+E10LONG_20261112_run01_day04_raw.csv,113537709,ef1d7a91f9a0028c4f246ddbbed52edf5f34863e34e3d56f3a6517f88bd32c32,raw E10 daily file (Zenodo)
+E10LONG_20261112_run01_day05_raw.csv,113638316,6bbc587af60ce5f2996bcd49a83f3f0c3b29b0185505da3a2fb94aff5a05f39e,raw E10 daily file (Zenodo)
+E10LONG_20261112_run01_day06_raw.csv,113571281,786e0a4d463d4d76dd2dcfbbb1419f1146b1c90cd843ef7be993f5b0ef7b1f49,raw E10 daily file (Zenodo)
+E10LONG_20261112_run01_day07_raw.csv,72532493,eeef7fb4ee4f3eb4ad1743f62be2711e42127ff7132e338a2db62901f4f153aa,raw E10 daily file (Zenodo)
+E10_LONG_R01_gemeo_reduzido.csv.gz,245006554,311d3ad8afbacb6aae125c464641e6c6f9e17306041306e0c9c2957caf5f953e,"online twin log, reduced extract (Zenodo)"
+E10v2_run01_1hz.csv.gz,87155715,28823a8870009098ba3778948f7004a7b745634ce49992022177f906acd19d5c,"processed 1 Hz series, v2, corrected UTC alignment (Zenodo)"
+BANCADA_20261112.csv,4823658,5d5a34f189406909639faea885a3441ba1bb17af167d619ed11e231b4e7e2699,"reference instruments (Atorch load, oscilloscope), daily file (Zenodo)"
+BANCADA_20261113.csv,11622744,4357ac001943aa03dafd73db85839fc1d4f53b05239159a7f12f15e51105d446,"reference instruments (Atorch load, oscilloscope), daily file (Zenodo)"
+BANCADA_20261114.csv,10968774,6049cd914aa6a8a3a07bbb9a755154b0b7fae62496e5c89b89f45e1a529a7e85,"reference instruments (Atorch load, oscilloscope), daily file (Zenodo)"
+BANCADA_20261115.csv,10995017,24c74f10e71c0c14bd53d13333d21e213b6520efa2b5205d0ca01bf0b9b4339b,"reference instruments (Atorch load, oscilloscope), daily file (Zenodo)"
+BANCADA_20261116.csv,11022771,29110128572c95342bde09577f07798d705decd175494dd86cbd9caeaaa01379,"reference instruments (Atorch load, oscilloscope), daily file (Zenodo)"
+BANCADA_20261117.csv,11021697,16cdb2ae9b330f6f7c86247d321f886ad3eda13a80e0244e07cf1d51f337b0b2,"reference instruments (Atorch load, oscilloscope), daily file (Zenodo)"
+BANCADA_20261118.csv,6697591,09fe8fe04ba9f6b53f7dfa104df08653e84ef57b237bae2c5e2dcd1bba420c20,"reference instruments (Atorch load, oscilloscope), daily file (Zenodo)"

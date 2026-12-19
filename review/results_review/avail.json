@@ -1,0 +1,46 @@
+{
+ "todo_o_run": {
+  "duracao_h": 136.4538611111111,
+  "esperadas": 4912340,
+  "recebidas": 4912132,
+  "A_recebidas": 0.99996,
+  "validas": 4912132,
+  "A_data": 0.99996,
+  "faltantes_seq": 98,
+  "n_gaps_200ms": 33,
+  "reinicios": 0
+ },
+ "LONGRUN": {
+  "duracao_h": 120.01494138888889,
+  "esperadas": 4320539,
+  "recebidas": 4320367,
+  "A_recebidas": 0.999960190152201,
+  "validas": 4320367,
+  "A_data": 0.999960190152201,
+  "valida_h": 120.01019444444445,
+  "faltantes_seq": 75,
+  "gaps_200ms": 27,
+  "gaps_horas": [
+   "11-14 00:00:06",
+   "11-14 04:37:52",
+   "11-15 00:00:06",
+   "11-15 17:02:17",
+   "11-15 17:03:02",
+   "11-16 00:00:06",
+   "11-16 21:43:36",
+   "11-16 23:21:12",
+   "11-17 00:00:06",
+   "11-17 10:51:59"
+  ],
+  "perda_s_total_gaps_gt1s": 35.336
+ },
+ "fases": {
+  "LONGRUN": 4320367,
+  "COOLDOWN": 573892,
+  "STARTUP": 11780,
+  "OFF_BASELINE": 5604,
+  "SHUTDOWN": 489
+ },
+ "segundos_ligado": 433211,
+ "segundos_sem_corrente_ref": 0
+}

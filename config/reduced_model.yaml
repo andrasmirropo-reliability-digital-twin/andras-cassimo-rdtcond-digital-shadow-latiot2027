@@ -1,0 +1,63 @@
+model_id: E05-v2
+status: calibrated
+base_spice: 'E04-v2 (L1 = 2 × MGS DR10121000: 50 µH, 0,0725 Ω); E05-v1 (L = 47 µH)
+  em results/v1_L47uH/'
+classe_evidencia: DS (modelo derivado dos pontos-âncora)
+calibration_split: development
+n_calibration: 28
+source_anchors: data/simulated/processed/E04_spice_anchors.csv
+fixed:
+  Ts_s: 1.0e-05
+  R4_ohm: 0.05
+  R1_ohm: 0.05
+  R6_base_ohm: 0.01
+  rds_card_ohm: 0.087
+  rds_card_source: 'LTspice standard.mos IRF530 VDMOS: Rd=50m Rs=12m Kp=5 Vto=4; VGS=12
+    V'
+  rds_datasheet_max_ohm: 0.16
+  diode_card: 'LTspice standard.dio MBR20100CT: Is=10u N=1.5 Rs=5m (XTI=3, EG=1.11
+    padrão)'
+  thermal:
+    mosfet:
+      rth_ja: 62.0
+      rth_jc: 1.7
+    diode:
+      rth_ja: 60.0
+      rth_jc: 2.0
+  c_theta_prior_j_per_k: 0.7314999999999999
+  c_theta_source: massa TO-220 1,9 g (buck6/MBR2060CT.PDF) × c_Cu 0,385 J/(g·K); prior
+    não calibrado — identificar no E09
+  tau_case_prior_s:
+    mosfet: 44.109449999999995
+    diode: 42.42699999999999
+fitted:
+  D_eff: 0.46588350532635436
+  cp_f: 2.889871130775748e-10
+  tau_r_s: 4.818039248593543e-06
+  a: 7.279903076683083e-08
+  b: -9.098055511661056e-07
+  g: 0.003702581782414865
+  k_rev: 4.482739906851344
+  c0: -0.0041380542814533385
+  c1: 0.00022518010922766712
+  psw_form: K+VI+I2
+  k: -5.46868333527046e-07
+domain:
+  vin_v:
+  - 44
+  - 50
+  iout_a:
+  - 0.088
+  - 0.253
+  tamb_c_anchors:
+  - 25
+  - 40
+  mode: DCM apenas
+  multipliers_anchors: nominal e degradado (RDS 1,3; ESR 2,0; DCR 1,4; C 0,9; L 1,0)
+limitations:
+- 'RDS(on): efeito entra pela perda de condução calculada; a perda total do MOSFET
+  nos pontos-âncora não o resolve (E04)'
+- Cθ e RθCA não identificáveis no SPICE; Tcase transitório depende do prior
+- 'L ≠ 1 e C ≠ 0,9/1,0 não aparecem nos pontos-âncora: uso fora desses níveis é extrapolação
+  pela estrutura física'
+- comparação com o SPICE sem auto-aquecimento (dispositivos a Tamb)

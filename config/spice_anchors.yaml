@@ -1,0 +1,67 @@
+# E04 — Matriz de pontos-âncora SPICE (Roteiro, Seção 7.4)
+# Base: modelo nominal E03-v2 (config/converter.yaml; L1 = 2 × MGS DR10121000 em paralelo). Circuito inalterado;
+# variam apenas parâmetros de operação e a condição paramétrica.
+# Classe de evidência das saídas: DS.
+campaign_id: E04-v2
+base_netlist: "buck6/conversor buck E03_preflight_v2.net"
+anchors_dir: "buck6/anchors_v2"   # E04-v1 (L = 47 µH) fica em buck6/anchors/, intocado
+audit_dir: "buck6/audit_v2"       # auditoria E06-v1 fica em buck6/audit/
+seed: 20260714            # semente do roteiro (config/experiment_template.yaml)
+
+factors:
+  vin_v: [44.0, 48.0, 50.0]
+  # Iout ≈ 0.10 / 0.14 / 0.18 / 0.24 A a 48 V (baixa, média-baixa, nominal, elevada)
+  rload_ohm: [456.0, 300.0, 228.0, 160.0]
+  tamb_c: [25.0, 40.0]
+  condition: [nominal, degraded]
+
+domain_justification: >-
+  Domínio mantido do E04-v1 (Vin 44–50 V, Iout ≈ 0,10–0,24 A, Tamb 25/40 °C) para a comparação v1 × v2
+  isolar a troca do indutor. No v1 o teto de corrente vinha do Isat = 0,9 A do Bourns SDE0604A-470M; com o par
+  MGS (2 × 1,6 A, 50 µH) o pico de iL no ponto mais carregado (50 V, 160 Ω) fica em ≈ 0,9 A, bem abaixo de 3,2 A, então o teto passa a ser o da
+  calibração da perda de comutação (Psw empírica válida só no domínio dos âncoras) e não o do indutor.
+  Vin limitado a 50 V pela tensão do capacitor. Tamb 25/40 °C conforme a dissertação.
+
+conditions:
+  nominal:  {rds_on_multiplier: 1.0, esr_multiplier: 1.0, dcr_multiplier: 1.0, capacitance_multiplier: 1.0, inductance_multiplier: 1.0}
+  degraded:
+    rds_on_multiplier: 1.3
+    esr_multiplier: 2.0
+    dcr_multiplier: 1.4
+    capacitance_multiplier: 0.9
+    inductance_multiplier: 1.0
+    justification:
+      rds_on: "limite superior de config/experiment_template.yaml; plausível frente ao E02 (DA): RDS(on)/RDS0 atinge 2,7–36 até a falha nos ensaios NASA (não transferido em valor absoluto)"
+      esr: "intermediário até o critério de fim de vida de capacitores eletrolíticos (ESR +280–300 %, i.e. ×3,8–4,0; Celaya et al., NASA NTRS 20120013444, citando MIL-C-62F)"
+      dcr: "×1,4 mantido do E04-v1 (DCR_max/DCR_typ do Bourns = 1,43); o catálogo MGS não publica DCR máximo"
+      capacitance: "metade do caminho até o critério de fim de vida (−20 %; mesma fonte); E02 (DA): C/C0 final 0,67–0,96, mediana 0,85"
+    implementation:
+      rds_on: "resistência série adicional na fonte do MOSFET: R6 = 0,01 + (m−1)·0,16 ohm (o modelo VDMOS IRF530 não expõe Ron como parâmetro)"
+      esr: "RESR = m·0,075"
+      dcr: "RDCR = m·0,0725"
+      capacitance: "C = m·180u"
+
+split:
+  method: "estratificado por condição, sorteio com a semente da campanha, atribuído ao scenario_id antes da simulação"
+  fractions: {development: 0.60, validation: 0.20, test: 0.20}
+
+simulation:
+  initial_condition: "V(VOUT) inicializado com estimativa analítica DCM × 0,99902 (razão SPICE/analítico no ponto nominal E03)"
+  tstop_rule: "Tstop = 45 ms para todos os cenários (revisão de 2026-10-01 19:00). Com V(VOUT) inicializado próximo do regime, o transitório residual é dominado pelo modo DCM, tau_DCM = (1-M)·RLOAD·C/(2-M) ≈ 4–6 ms (ajuste no cenário A06: 4,3 ms; teórico 5,3 ms); 45 ms ≈ 7 tau_DCM. Versões anteriores: 2·tau_RC + 10 ms (custo ~7 h) e 30 ms (A06 reprovado no balanço de energia: P_C1 = 1,25 % de Pin)."
+  window: "W = [Tstop − 5 ms, Tstop] (500 períodos); gravação apenas em W"
+  execution: "serial (run_anchors.ps1); 4 processos LTspice simultâneos resultaram em ~19 s por ms simulado por processo, contra 3,2 s em execução isolada"
+  saved_signals: [V(vin), V(vout), V(sw), V(drain), V(source), V(pwm), V(load_gnd), V(n002),
+                  V(gate), V(n003), V(n001), V(nc_01), V(vb), V(vcc),
+                  I(L1), I(C1), I(D1), I(R1), I(R2), I(R4), I(R6), I(V1), I(Vsense),
+                  Id(M1), Ig(M1), Is(M1), I(VCC), I(R3), I(C2), I(C3), I(D3), I(Vg), I(Vg1),
+                  Ix(u1:hin), Ix(u1:ho), Ix(u1:lin), Ix(u1:lo), Ix(u1:vb), Ix(u1:vcc), Ix(u1:vs)]
+  saved_signals_note: >-
+    Inclui as correntes do driver IR2101S e do bootstrap para permitir o fechamento de Tellegen
+    (soma das potências de todos os elementos) e a perda do MOSFET pelos três terminais.
+  stationarity: "deriva entre metades de W < 0,1 % e distância ao regime < 0,1 %, estimada por ajuste de exponencial às médias de Vout por período em W (tau do ajuste comparado a tau_DCM teórico); balanço: |P_C1| < 1 % de Pin e fechamento de Tellegen < 5 % das perdas"
+  ic_bootstrap_relativo_todos: true   # v2: .ic V(VB) = V(VOUT)+12 V e V(SW) = V(VOUT) em TODOS os pontos desde a 1ª execução
+  ic_bootstrap_motivo: "no E04-v1 o .ic V(VB)=12 V (referido ao terra) com V(VOUT)≈40 V deixava o bootstrap com ≈−28 V em relação a SW e o IR2101S travava por subtensão nos cenários degradados (A25–A48 reexecutados como <id>r2); no v2 a condição inicial corrigida vale para todos os pontos; circuito inalterado"
+  tstop_overrides:   # v2: Tstop ampliado já na 1ª execução onde o v1 precisou de reexecução
+    A09: {tstop_s: 0.090, motivo: "no E04-v1 a execução com Tstop = 45 ms reprovou na estacionariedade (distância ao regime 0,28 % > 0,1 %) e foi refeita com 90 ms (A09r2); no v2 parte direto de 90 ms"}
+  historico_v1: "E04-v1 (L = 47 µH, DCR 0,258 Ω): netlists, .raw e .log em buck6/anchors/ (A09r2 e A25r2–A48r2 são as reexecuções); resultados arquivados em results/v1_L47uH/"
+  meas_directives: "removidas (falham com gravação a partir de Tstart > 0); métricas calculadas por script a partir do .raw"

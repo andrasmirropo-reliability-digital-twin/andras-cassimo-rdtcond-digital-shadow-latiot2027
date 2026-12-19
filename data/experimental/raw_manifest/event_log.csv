@@ -1,0 +1,168 @@
+host_time_iso,run_id,event_type,description,action,impact_on_data
+2026-11-12T00:49:27.288Z,E09_BASELINE_R14,PONTE_INICIO,"ponte serial iniciada (/dev/esp32); prefixo E09CONT, run14, fase inicial OFF_BASELINE",,nenhum
+2026-11-12T00:49:27.403Z,E09_BASELINE_R14,ARQUIVO_ABERTO,E09CONT_20261111_run14_day01_raw.csv (dia 1),,nenhum
+2026-11-12T00:54:25.924Z,E09_BASELINE_R14,ENERGIZACAO,LIGAR digitado: saída da RD6018 em 48 V,fase STARTUP,início do transitório de energização
+2026-11-12T00:54:26.105Z,E09_BASELINE_R14,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-12T18:00:27.172Z,E09_BASELINE_R15,PONTE_INICIO,"ponte serial iniciada (/dev/esp32); prefixo E09CONT, run15, fase inicial OFF_BASELINE",,nenhum
+2026-11-12T18:00:27.259Z,E09_BASELINE_R15,ARQUIVO_ABERTO,E09CONT_20261112_run15_day01_raw.csv (dia 1),,nenhum
+2026-11-12T18:04:14.202Z,E09_BASELINE_R16,PONTE_INICIO,"ponte serial iniciada (/dev/esp32); prefixo E09CONT, run16, fase inicial OFF_BASELINE",,nenhum
+2026-11-12T18:04:14.206Z,E09_BASELINE_R16,ARQUIVO_ABERTO,E09CONT_20261112_run16_day01_raw.csv (dia 1),,nenhum
+2026-11-12T18:04:14.378Z,E09_BASELINE_R16,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-12T18:04:14.405Z,E09_BASELINE_R16,MUDANCA_FASE,fase OFF_BASELINE,,nenhum (rótulo da coluna phase)
+2026-11-12T18:38:03.361Z,E09_BASELINE_R17,PONTE_INICIO,"ponte serial iniciada (/dev/esp32); prefixo E09CONT, run17, fase inicial STARTUP",,nenhum
+2026-11-12T18:38:03.448Z,E09_BASELINE_R17,ARQUIVO_ABERTO,E09CONT_20261112_run17_day01_raw.csv (dia 1),,nenhum
+2026-11-12T18:38:03.624Z,E09_BASELINE_R17,TCASE_SENSOR_FAULT,início da condição TCASE_SENSOR_FAULT em sample_seq 1,verificar o sensor,tcase_c vazio enquanto durar a falha; nada substituído
+2026-11-12T20:25:25.151Z,E09_BASELINE_R18,PONTE_INICIO,"ponte serial iniciada (/dev/esp32); prefixo E09CONT, run18, fase inicial OFF_BASELINE",,nenhum
+2026-11-12T20:25:25.164Z,E09_BASELINE_R18,ARQUIVO_ABERTO,E09CONT_20261112_run18_day01_raw.csv (dia 1),,nenhum
+2026-11-12T20:25:25.349Z,E09_BASELINE_R18,TCASE_SENSOR_FAULT,início da condição TCASE_SENSOR_FAULT (registrador do MAX31856 = 02) em sample_seq 50,verificar o sensor,tcase_c vazio enquanto durar a falha; nada substituído
+2026-11-12T20:25:25.351Z,E09_BASELINE_R18,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-12T20:25:25.375Z,E09_BASELINE_R18,MUDANCA_FASE,fase OFF_BASELINE,,nenhum (rótulo da coluna phase)
+2026-11-12T20:29:22.579Z,E09_BASELINE_R18,ESP32_RESET,esp32_ms caiu de 239150 para 501; sample_seq recomeçou em 1,nenhuma (a ponte continua o mesmo arquivo),quadros do boot perdidos; base de tempo contínua preservada
+2026-11-12T20:29:22.582Z,E09_BASELINE_R18,STALE_TAMB,início da condição STALE_TAMB em sample_seq 1,verificar o sensor,tamb_c retém o último valor válido (ou fica vazio); idade em tamb_age_ms; nada corrigido
+2026-11-12T20:29:22.583Z,E09_BASELINE_R18,TCASE_SENSOR_FAULT,fim da condição TCASE_SENSOR_FAULT (registrador do MAX31856 = 00) em sample_seq 1,,condição encerrada
+2026-11-12T20:29:23.548Z,E09_BASELINE_R18,STALE_TAMB,fim da condição STALE_TAMB em sample_seq 11,,condição encerrada
+2026-11-12T20:32:03.000Z,E09_BASELINE_R18,NOTA_OPERADOR,ESP32 reiniciado pelo botao EN as 20:29Z para limpar falha 02 do MAX31856; fase voltou a STARTUP no reinicio e foi recolocada em OFF_BASELINE; baseline desligado conta a partir daqui,,
+2026-11-12T20:32:03.005Z,E09_BASELINE_R18,MUDANCA_FASE,fase OFF_BASELINE,,nenhum (rótulo da coluna phase)
+2026-11-12T20:39:04.435Z,E09_BASELINE_R18,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-12T20:40:26.110Z,E09_BASELINE_R18,NOTA_OPERADOR,tentativa de energizacao abortada: Atorch sem corrente (corte de tensao em 3 V); RD desligada em 8 s; fase de volta a OFF_BASELINE,,
+2026-11-12T20:40:26.114Z,E09_BASELINE_R18,MUDANCA_FASE,fase OFF_BASELINE,,nenhum (rótulo da coluna phase)
+2026-11-12T20:58:26.100Z,E09_BASELINE_R18,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-12T21:25:54.308Z,E09_BASELINE_R18,MUDANCA_FASE,fase LONGRUN,,nenhum (rótulo da coluna phase)
+2026-11-12T21:26:36.999Z,E09_BASELINE_R18,NOTA_OPERADOR,"RD6018 sem Modbus desde ~18:54 local (saida ligada, fonte operando); bruto do ESP32 nao afetado; controle remoto da fonte indisponivel",,
+2026-11-12T22:23:18.087Z,E09_BASELINE_R18,NOTA_OPERADOR,RELOGIO: relogio do Pi atrasado ~2325 s em relacao ao relogio do notebook do laboratorio (medido pelo painel); host_time_iso do R18 deslocado; esp32_ms monotono intacto; acerto so depois do run,,
+2026-11-12T22:25:39.949Z,E09_BASELINE_R18,MUDANCA_FASE,fase SHUTDOWN,,nenhum (rótulo da coluna phase)
+2026-11-12T22:25:54.160Z,E09_BASELINE_R18,NOTA_OPERADOR,SHUTDOWN: fim dos 60 min de LONGRUN; comando de desligar a RD6018 recusado (sem Modbus) mas Vin caiu a 0 V no mesmo instante (fonte desligada no aparelho?); COOLDOWN iniciado,,
+2026-11-12T22:25:54.163Z,E09_BASELINE_R18,MUDANCA_FASE,fase COOLDOWN,,nenhum (rótulo da coluna phase)
+2026-11-12T22:59:06.924Z,E09_BASELINE_R18,ARQUIVO_FECHADO,"E09CONT_20261112_run18_day01_raw.csv: 92176 amostras, 11451601 bytes, sha256 364e1508d4cb9e37…",copiar para o 2º local (BAIXAR_BRUTOS.bat),nenhum
+2026-11-12T22:59:06.979Z,E09_BASELINE_R18,PONTE_FIM,"92176 amostras em 1 arquivo(s); 2350 com quality_flag != OK, 0 lacunas de sample_seq, 1 reinicializações do ESP32",desligamento da ponte,fim da gravação deste run
+2026-11-12T23:44:59.918Z,E09_BASELINE_R19,PONTE_INICIO,"ponte serial iniciada (/dev/esp32); prefixo E09CONT, run19, fase inicial OFF_BASELINE",,nenhum
+2026-11-12T23:45:00.003Z,E09_BASELINE_R19,ARQUIVO_ABERTO,E09CONT_20261112_run19_day01_raw.csv (dia 1),,nenhum
+2026-11-12T23:51:37.379Z,E09_BASELINE_R19,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-13T00:12:13.715Z,E09_BASELINE_R19,MUDANCA_FASE,fase LONGRUN,,nenhum (rótulo da coluna phase)
+2026-11-13T01:12:40.586Z,E09_BASELINE_R19,MUDANCA_FASE,fase SHUTDOWN,,nenhum (rótulo da coluna phase)
+2026-11-13T01:12:54.978Z,E09_BASELINE_R19,NOTA_OPERADOR,"SHUTDOWN apos 60 min de LONGRUN: RD6018 desligada pelo painel (Vin caiu a 0 V), embora o Edge tenha registrado a resposta Modbus como invalida; COOLDOWN iniciado",,
+2026-11-13T01:12:54.982Z,E09_BASELINE_R19,MUDANCA_FASE,fase COOLDOWN,,nenhum (rótulo da coluna phase)
+2026-11-13T01:22:35.199Z,E09_BASELINE_R19,ARQUIVO_FECHADO,"E09CONT_20261112_run19_day01_raw.csv: 58550 amostras, 7773966 bytes, sha256 a5b65987534f8141…",copiar para o 2º local (BAIXAR_BRUTOS.bat),nenhum
+2026-11-13T01:22:35.248Z,E09_BASELINE_R19,PONTE_FIM,"58550 amostras em 1 arquivo(s); 0 com quality_flag != OK, 0 lacunas de sample_seq, 0 reinicializações do ESP32",desligamento da ponte,fim da gravação deste run
+2026-11-13T01:38:30.406Z,E09_BASELINE_R20,PONTE_INICIO,"ponte serial iniciada (/dev/esp32); prefixo E09CONT, run20, fase inicial OFF_BASELINE",,nenhum
+2026-11-13T01:38:30.491Z,E09_BASELINE_R20,ARQUIVO_ABERTO,E09CONT_20261112_run20_day01_raw.csv (dia 1),,nenhum
+2026-11-13T01:39:22.609Z,TESTE_RD_R01,PONTE_INICIO,"ponte serial iniciada (/dev/esp32); prefixo E09CONT, run21, fase inicial EVENT",,nenhum
+2026-11-13T01:39:22.624Z,TESTE_RD_R01,ARQUIVO_ABERTO,E09CONT_20261112_run21_day01_raw.csv (dia 1),,nenhum
+2026-11-13T01:39:22.781Z,TESTE_RD_R01,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-13T01:39:22.806Z,TESTE_RD_R01,MUDANCA_FASE,fase EVENT,,nenhum (rótulo da coluna phase)
+2026-11-13T01:40:00.436Z,TESTE_RD_R01,NOTA_OPERADOR,TESTE_RD_R01: teste de recuperacao do Modbus da RD6018 apos desligar a saida (3 ciclos liga/desliga com carga); nao e ensaio,,
+2026-11-13T01:53:45.849Z,TESTE_RD_R01,NOTA_OPERADOR,TESTE_RD_R01 encerrado a pedido do autor: 3 ciclos sem queda do Modbus da RD6018; soak n 89 (~3 min) rd_falhas 0,,
+2026-11-13T01:56:01.907Z,E10_LONG_R01,PONTE_INICIO,"ponte serial iniciada (/dev/esp32); prefixo E10LONG, run01, fase inicial OFF_BASELINE",,nenhum
+2026-11-13T01:56:01.991Z,E10_LONG_R01,ARQUIVO_ABERTO,E10LONG_20261112_run01_day01_raw.csv (dia 1),,nenhum
+2026-11-13T02:05:22.268Z,E10_LONG_R01,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-13T02:25:00.329Z,E10_LONG_R01,MUDANCA_FASE,fase LONGRUN,,nenhum (rótulo da coluna phase)
+2026-11-13T03:00:00.141Z,E10_LONG_R01,ARQUIVO_FECHADO,"E10LONG_20261112_run01_day01_raw.csv: 38380 amostras, 4942776 bytes, sha256 ee3ad2b91c3c1cfd…",copiar para o 2º local (BAIXAR_BRUTOS.bat),nenhum
+2026-11-13T03:00:00.009Z,E10_LONG_R01,ARQUIVO_ABERTO,E10LONG_20261112_run01_day02_raw.csv (dia 2),,nenhum
+2026-11-13T15:35:41.749Z,E10_LONG_R01,NOTA_OPERADOR,"EVENTO: operador mexeu no cabo do par Kelvin do INA228 n3 (L1 -> filtro RC) com o conversor ligado, ~12:35 local de 13/11, durante o LONGRUN do E10; canais do E10 sem alteracao visivel (Vin, Vout, Iou",,
+2026-11-13T15:37:24.283Z,E10_LONG_R01,NOTA_OPERADOR,CORRECAO: a nota EVENTO de ~12:35 local de 13/11 (operador mexeu no cabo do par Kelvin do INA228 n3) esta ERRADA e fica sem efeito: o operador confirmou que nao mexeu em nada; interpretacao equivocada,,
+2026-11-14T03:00:06.321Z,E10_LONG_R01,ARQUIVO_FECHADO,"E10LONG_20261112_run01_day02_raw.csv: 863981 amostras, 112062849 bytes, sha256 1d09ee475f13928c…",copiar para o 2º local (BAIXAR_BRUTOS.bat),nenhum
+2026-11-14T03:00:00.030Z,E10_LONG_R01,ARQUIVO_ABERTO,E10LONG_20261112_run01_day03_raw.csv (dia 3),,nenhum
+2026-11-14T03:00:06.831Z,E10_LONG_R01,SERIAL_GAP,sample_seq saltou de 902410 para 902430 (19 quadros perdidos),nenhuma,quadros ausentes; nada interpolado
+2026-11-15T03:00:06.729Z,E10_LONG_R01,ARQUIVO_FECHADO,"E10LONG_20261112_run01_day03_raw.csv: 863962 amostras, 113471226 bytes, sha256 faa112636e1a7747…",copiar para o 2º local (BAIXAR_BRUTOS.bat),nenhum
+2026-11-15T03:00:00.057Z,E10_LONG_R01,ARQUIVO_ABERTO,E10LONG_20261112_run01_day04_raw.csv (dia 4),,nenhum
+2026-11-15T03:00:07.187Z,E10_LONG_R01,SERIAL_GAP,sample_seq saltou de 1766391 para 1766414 (22 quadros perdidos),nenhuma,quadros ausentes; nada interpolado
+2026-11-16T03:00:06.178Z,E10_LONG_R01,ARQUIVO_FECHADO,"E10LONG_20261112_run01_day04_raw.csv: 863959 amostras, 113537709 bytes, sha256 ef1d7a91f9a0028c…",copiar para o 2º local (BAIXAR_BRUTOS.bat),nenhum
+2026-11-16T03:00:00.123Z,E10_LONG_R01,ARQUIVO_ABERTO,E10LONG_20261112_run01_day05_raw.csv (dia 5),,nenhum
+2026-11-16T03:00:06.594Z,E10_LONG_R01,SERIAL_GAP,sample_seq saltou de 2630372 para 2630389 (16 quadros perdidos),nenhuma,quadros ausentes; nada interpolado
+2026-11-17T03:00:06.365Z,E10_LONG_R01,ARQUIVO_FECHADO,"E10LONG_20261112_run01_day05_raw.csv: 863964 amostras, 113638316 bytes, sha256 6bbc587af60ce5f2…",copiar para o 2º local (BAIXAR_BRUTOS.bat),nenhum
+2026-11-17T03:00:00.066Z,E10_LONG_R01,ARQUIVO_ABERTO,E10LONG_20261112_run01_day06_raw.csv (dia 6),,nenhum
+2026-11-17T03:00:06.738Z,E10_LONG_R01,SERIAL_GAP,sample_seq saltou de 3494352 para 3494371 (18 quadros perdidos),nenhuma,quadros ausentes; nada interpolado
+2026-11-18T02:19:04.204Z,E10_LONG_R01,NOTA_OPERADOR,"CAPTURA FINAL E10 120 h, 23:19: Vin=47,93 V, Vout=40,31 V (OWON 40,40 V), Iout Atorch=0,176 A, Tcase=29,3 °C, Tamb=24,6 °C, intertravamento armado, fase LONGRUN",,
+2026-11-18T02:25:54.164Z,E10_LONG_R01,MUDANCA_FASE,fase SHUTDOWN,,nenhum (rótulo da coluna phase)
+2026-11-18T02:26:43.071Z,E10_LONG_R01,MUDANCA_FASE,fase COOLDOWN,,nenhum (rótulo da coluna phase)
+2026-11-18T02:26:45.077Z,E10_LONG_R01,NOTA_OPERADOR,"Fim do E10_LONG_R01: 120 h cronológicas de LONGRUN; SHUTDOWN às 23:25:56, saída da RD e carga desligadas (gerador PWM sem confirmação: osciloscópio sem comunicação), COOLDOWN iniciado às 23:26:45; enc",,
+2026-11-18T03:00:06.667Z,E10_LONG_R01,ARQUIVO_FECHADO,"E10LONG_20261112_run01_day06_raw.csv: 863962 amostras, 113571281 bytes, sha256 786e0a4d463d4d76…",copiar para o 2º local (BAIXAR_BRUTOS.bat),nenhum
+2026-11-18T03:00:00.027Z,E10_LONG_R01,ARQUIVO_ABERTO,E10LONG_20261112_run01_day07_raw.csv (dia 7),,nenhum
+2026-11-18T03:00:07.097Z,E10_LONG_R01,SERIAL_GAP,sample_seq saltou de 4358331 para 4358355 (23 quadros perdidos),nenhuma,quadros ausentes; nada interpolado
+2026-11-18T18:23:19.774Z,E10_LONG_R01,ARQUIVO_FECHADO,"E10LONG_20261112_run01_day07_raw.csv: 553924 amostras, 72532493 bytes, sha256 eeef7fb4ee4f3eb4…",copiar para o 2º local (BAIXAR_BRUTOS.bat),nenhum
+2026-11-18T18:23:19.827Z,E10_LONG_R01,PONTE_FIM,"4912132 amostras em 7 arquivo(s); 5 com quality_flag != OK, 5 lacunas de sample_seq, 0 reinicializações do ESP32",desligamento da ponte,fim da gravação deste run
+2026-11-18T20:22:48.164Z,E10_POS_CORRENTE_R01,PONTE_INICIO,"ponte serial iniciada (/dev/esp32); prefixo E09CONT, run22, fase inicial OFF_BASELINE",,nenhum
+2026-11-18T20:22:48.253Z,E10_POS_CORRENTE_R01,ARQUIVO_ABERTO,E09CONT_20261118_run22_day01_raw.csv (dia 1),,nenhum
+2026-11-18T20:26:31.575Z,E10_POS_CORRENTE_R01,ESP32_RESET,esp32_ms caiu de 515898093 para 501; sample_seq recomeçou em 1,nenhuma (a ponte continua o mesmo arquivo),quadros do boot perdidos; base de tempo contínua preservada
+2026-11-18T20:26:31.576Z,E10_POS_CORRENTE_R01,FASE,fase OFF_BASELINE reenviada ao ESP32 depois do reinício,STAGE,quadros do boot com a fase padrão do firmware
+2026-11-18T20:26:31.577Z,E10_POS_CORRENTE_R01,STALE_TAMB,início da condição STALE_TAMB em sample_seq 1,verificar o sensor,tamb_c retém o último valor válido (ou fica vazio); idade em tamb_age_ms; nada corrigido
+2026-11-18T20:26:31.577Z,E10_POS_CORRENTE_R01,TCASE_SENSOR_FAULT,início da condição TCASE_SENSOR_FAULT (registrador do MAX31856 = 02) em sample_seq 1,verificar o sensor,tcase_c vazio enquanto durar a falha; nada substituído
+2026-11-18T20:26:31.586Z,E10_POS_CORRENTE_R01,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-18T20:26:31.651Z,E10_POS_CORRENTE_R01,MUDANCA_FASE,fase OFF_BASELINE,,nenhum (rótulo da coluna phase)
+2026-11-18T20:26:33.870Z,E10_POS_CORRENTE_R01,ESP32_RESET,esp32_ms caiu de 622 para 501; sample_seq recomeçou em 1,nenhuma (a ponte continua o mesmo arquivo),quadros do boot perdidos; base de tempo contínua preservada
+2026-11-18T20:26:33.871Z,E10_POS_CORRENTE_R01,FASE,fase OFF_BASELINE reenviada ao ESP32 depois do reinício,STAGE,quadros do boot com a fase padrão do firmware
+2026-11-18T20:26:33.880Z,E10_POS_CORRENTE_R01,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-18T20:26:33.946Z,E10_POS_CORRENTE_R01,MUDANCA_FASE,fase OFF_BASELINE,,nenhum (rótulo da coluna phase)
+2026-11-18T20:26:34.915Z,E10_POS_CORRENTE_R01,STALE_TAMB,fim da condição STALE_TAMB em sample_seq 11,,condição encerrada
+2026-11-18T20:26:54.986Z,E10_POS_CORRENTE_R01,TCASE_SENSOR_FAULT,fim da condição TCASE_SENSOR_FAULT (registrador do MAX31856 = 00) em sample_seq 212,,condição encerrada
+2026-11-18T20:30:39.955Z,E10_POS_CORRENTE_R01,ARQUIVO_FECHADO,"E09CONT_20261118_run22_day01_raw.csv: 4663 amostras, 643218 bytes, sha256 df757d382603b9e2…",copiar para o 2º local (BAIXAR_BRUTOS.bat),nenhum
+2026-11-18T20:30:40.010Z,E10_POS_CORRENTE_R01,PONTE_FIM,"4663 amostras em 1 arquivo(s); 215 com quality_flag != OK, 0 lacunas de sample_seq, 2 reinicializações do ESP32",desligamento da ponte,fim da gravação deste run
+2026-11-18T20:30:56.021Z,E10_POS_CORRENTE_R02,PONTE_INICIO,"ponte serial iniciada (/dev/esp32); prefixo E09CONT, run23, fase inicial OFF_BASELINE",,nenhum
+2026-11-18T20:30:56.106Z,E10_POS_CORRENTE_R02,ARQUIVO_ABERTO,E09CONT_20261118_run23_day01_raw.csv (dia 1),,nenhum
+2026-11-18T20:34:26.703Z,E10_POS_CORRENTE_R02,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-18T20:47:51.681Z,E10_POS_CORRENTE_R02,ESP32_RESET,esp32_ms caiu de 1275067 para 501; sample_seq recomeçou em 1,nenhuma (a ponte continua o mesmo arquivo),quadros do boot perdidos; base de tempo contínua preservada
+2026-11-18T20:47:51.682Z,E10_POS_CORRENTE_R02,FASE,fase STARTUP reenviada ao ESP32 depois do reinício,STAGE,quadros do boot com a fase padrão do firmware
+2026-11-18T20:47:51.683Z,E10_POS_CORRENTE_R02,STALE_TAMB,início da condição STALE_TAMB em sample_seq 1,verificar o sensor,tamb_c retém o último valor válido (ou fica vazio); idade em tamb_age_ms; nada corrigido
+2026-11-18T20:47:51.691Z,E10_POS_CORRENTE_R02,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-18T20:47:51.757Z,E10_POS_CORRENTE_R02,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-18T20:47:52.727Z,E10_POS_CORRENTE_R02,STALE_TAMB,fim da condição STALE_TAMB em sample_seq 11,,condição encerrada
+2026-11-18T20:52:49.203Z,E10_POS_CORRENTE_R02,INA228_1_FAULT,início da condição INA228_1_FAULT em sample_seq 2976,verificar o sensor,vin_v/iin_a vazios enquanto durar a falha
+2026-11-18T20:52:49.305Z,E10_POS_CORRENTE_R02,INA228_1_FAULT,fim da condição INA228_1_FAULT em sample_seq 2977,,condição encerrada
+2026-11-18T22:12:21.251Z,E09_DEGR_R01,PONTE_INICIO,"ponte serial iniciada (/dev/esp32); prefixo E09DEGR, run01, fase inicial OFF_BASELINE",,nenhum
+2026-11-18T22:12:21.335Z,E09_DEGR_R01,ARQUIVO_ABERTO,E09DEGR_20261118_run01_day01_raw.csv (dia 1),,nenhum
+2026-11-18T22:17:54.657Z,E09_DEGR_R01,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-18T22:17:57.664Z,E09_DEGR_R01,NOTA_OPERADOR,E09D BASE,,
+2026-11-18T22:28:49.060Z,E09_DEGR_R01,NOTA_OPERADOR,E09_DEGR_R01 descartado: BASE interrompida para montar os jumpers de R_add em L1 e C1; E09-D refeito em run novo,,
+2026-11-18T23:21:46.359Z,E09_DEGR_R01,INA228_1_FAULT,início da condição INA228_1_FAULT em sample_seq 41651,verificar o sensor,vin_v/iin_a vazios enquanto durar a falha
+2026-11-18T23:21:46.365Z,E09_DEGR_R01,INA228_2_FAULT,início da condição INA228_2_FAULT em sample_seq 41651,verificar o sensor,vout_v/iout_a vazios enquanto durar a falha
+2026-11-18T23:21:46.463Z,E09_DEGR_R01,INA228_1_FAULT,fim da condição INA228_1_FAULT em sample_seq 41652,,condição encerrada
+2026-11-18T23:21:46.464Z,E09_DEGR_R01,INA228_2_FAULT,fim da condição INA228_2_FAULT em sample_seq 41652,,condição encerrada
+2026-11-18T23:21:50.170Z,E09_DEGR_R01,SERIAL_GAP,porta serial perdida (device reports readiness to read but returned no data (device disconnected or multiple access on port?)),reabertura automática,quadros ausentes até a reabertura
+2026-11-19T01:02:58.021Z,E09_DEGR_R01,SERIAL_GAP,porta serial reaberta; o mesmo arquivo continua,,lacuna marcada com SERIAL_GAP
+2026-11-19T01:02:58.117Z,E09_DEGR_R01,ESP32_RESET,esp32_ms caiu de 9238676 para 1445; sample_seq recomeçou em 11,nenhuma (a ponte continua o mesmo arquivo),quadros do boot perdidos; base de tempo contínua preservada
+2026-11-19T01:02:58.118Z,E09_DEGR_R01,FASE,fase STARTUP reenviada ao ESP32 depois do reinício,STAGE,quadros do boot com a fase padrão do firmware
+2026-11-19T01:02:58.125Z,E09_DEGR_R01,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-19T01:02:58.190Z,E09_DEGR_R01,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-19T01:04:18.780Z,E09_DEGR_R01,SERIAL_GAP,porta serial perdida (device reports readiness to read but returned no data (device disconnected or multiple access on port?)),reabertura automática,quadros ausentes até a reabertura
+2026-11-19T01:11:42.937Z,E09_DEGR_R01,SERIAL_GAP,porta serial reaberta; o mesmo arquivo continua,,lacuna marcada com SERIAL_GAP
+2026-11-19T01:11:43.011Z,E09_DEGR_R01,ESP32_RESET,esp32_ms caiu de 81989 para 2244; sample_seq recomeçou em 19,nenhuma (a ponte continua o mesmo arquivo),quadros do boot perdidos; base de tempo contínua preservada
+2026-11-19T01:11:43.012Z,E09_DEGR_R01,FASE,fase STARTUP reenviada ao ESP32 depois do reinício,STAGE,quadros do boot com a fase padrão do firmware
+2026-11-19T01:11:43.019Z,E09_DEGR_R01,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-19T01:11:43.084Z,E09_DEGR_R01,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-19T01:23:13.748Z,E09_DEGR_R02,PONTE_INICIO,"ponte serial iniciada (/dev/esp32); prefixo E09DEGR, run02, fase inicial OFF_BASELINE",,nenhum
+2026-11-19T01:23:13.832Z,E09_DEGR_R02,ARQUIVO_ABERTO,E09DEGR_20261118_run02_day01_raw.csv (dia 1),,nenhum
+2026-11-19T01:35:28.180Z,E09_DEGR_R02,INA228_1_FAULT,início da condição INA228_1_FAULT em sample_seq 7345,verificar o sensor,vin_v/iin_a vazios enquanto durar a falha
+2026-11-19T01:35:28.311Z,E09_DEGR_R02,INA228_1_FAULT,fim da condição INA228_1_FAULT em sample_seq 7346,,condição encerrada
+2026-11-19T01:43:11.707Z,E09_DEGR_R02,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-19T01:43:14.622Z,E09_DEGR_R02,NOTA_OPERADOR,E09D BASE,,
+2026-11-19T01:50:58.558Z,E09_DEGR_R02,NOTA_OPERADOR,"E09D BASE invalidada a partir de 22:45: pontas do osciloscopio trocadas (ponta 1x no SW), +0,3 W de perda e Tcase subindo; BASE refeita",,
+2026-11-19T01:53:39.001Z,E09_DEGR_R02,INA228_1_FAULT,início da condição INA228_1_FAULT em sample_seq 18253,verificar o sensor,vin_v/iin_a vazios enquanto durar a falha
+2026-11-19T01:53:39.001Z,E09_DEGR_R02,INA228_2_FAULT,início da condição INA228_2_FAULT em sample_seq 18253,verificar o sensor,vout_v/iout_a vazios enquanto durar a falha
+2026-11-19T01:53:39.105Z,E09_DEGR_R02,INA228_1_FAULT,fim da condição INA228_1_FAULT em sample_seq 18254,,condição encerrada
+2026-11-19T01:53:39.106Z,E09_DEGR_R02,INA228_2_FAULT,fim da condição INA228_2_FAULT em sample_seq 18254,,condição encerrada
+2026-11-19T01:56:26.249Z,E09_DEGR_R02,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-19T01:56:29.238Z,E09_DEGR_R02,NOTA_OPERADOR,E09D BASE,,
+2026-11-19T02:20:59.778Z,E09_DEGR_R02,NOTA_OPERADOR,E09D BASE concluida; degraus DCR e ESR amanha (aluno saiu),,
+2026-11-19T02:51:31.596Z,E09_DEGR_R02,SERIAL_GAP,sample_seq saltou de 52950 para 52953 (2 quadros perdidos),nenhuma,quadros ausentes; nada interpolado
+2026-11-19T03:00:00.633Z,E09_DEGR_R02,ARQUIVO_FECHADO,"E09DEGR_20261118_run02_day01_raw.csv: 58060 amostras, 7426580 bytes, sha256 822e945a26a78726…",copiar para o 2º local (BAIXAR_BRUTOS.bat),nenhum
+2026-11-19T03:00:00.097Z,E09_DEGR_R02,ARQUIVO_ABERTO,E09DEGR_20261118_run02_day02_raw.csv (dia 2),,nenhum
+2026-11-19T15:55:03.947Z,E09_DEGR_R02,NOTA_OPERADOR,E09D BASE,,
+2026-11-19T16:16:57.894Z,E09_DEGR_R02,NOTA_OPERADOR,E09D BASE concluida (dia 2); L1 -> R_add,,
+2026-11-19T16:21:38.374Z,E09_DEGR_R02,NOTA_OPERADOR,E09D DCR +0.0100,,
+2026-11-19T16:42:58.017Z,E09_DEGR_R02,NOTA_OPERADOR,"E09D DCR concluido (dVL/Iout +7,3 mOhm); L1 -> BASE, C1 -> R_add; osc sem leitura desde 04:57",,
+2026-11-19T16:48:01.411Z,E09_DEGR_R02,ESP32_RESET,esp32_ms caiu de 56174881 para 501; sample_seq recomeçou em 1,nenhuma (a ponte continua o mesmo arquivo),quadros do boot perdidos; base de tempo contínua preservada
+2026-11-19T16:48:01.413Z,E09_DEGR_R02,FASE,fase STARTUP reenviada ao ESP32 depois do reinício,STAGE,quadros do boot com a fase padrão do firmware
+2026-11-19T16:48:01.413Z,E09_DEGR_R02,STALE_TAMB,início da condição STALE_TAMB em sample_seq 1,verificar o sensor,tamb_c retém o último valor válido (ou fica vazio); idade em tamb_age_ms; nada corrigido
+2026-11-19T16:48:01.421Z,E09_DEGR_R02,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-19T16:48:01.485Z,E09_DEGR_R02,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-19T16:48:02.456Z,E09_DEGR_R02,STALE_TAMB,fim da condição STALE_TAMB em sample_seq 11,,condição encerrada
+2026-11-19T16:58:42.160Z,E09_DEGR_R02,ESP32_RESET,esp32_ms caiu de 633922 para 501; sample_seq recomeçou em 1,nenhuma (a ponte continua o mesmo arquivo),quadros do boot perdidos; base de tempo contínua preservada
+2026-11-19T16:58:42.162Z,E09_DEGR_R02,FASE,fase STARTUP reenviada ao ESP32 depois do reinício,STAGE,quadros do boot com a fase padrão do firmware
+2026-11-19T16:58:42.162Z,E09_DEGR_R02,STALE_TAMB,início da condição STALE_TAMB em sample_seq 1,verificar o sensor,tamb_c retém o último valor válido (ou fica vazio); idade em tamb_age_ms; nada corrigido
+2026-11-19T16:58:42.169Z,E09_DEGR_R02,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-19T16:58:42.235Z,E09_DEGR_R02,MUDANCA_FASE,fase STARTUP,,nenhum (rótulo da coluna phase)
+2026-11-19T16:58:43.206Z,E09_DEGR_R02,STALE_TAMB,fim da condição STALE_TAMB em sample_seq 11,,condição encerrada
+2026-11-19T17:10:48.740Z,E09_DEGR_R02,NOTA_OPERADOR,E09D BASE RIPPLE,,
+2026-11-19T17:31:38.928Z,E09_DEGR_R02,NOTA_OPERADOR,E09D BASE RIPPLE concluida; C1 -> R_add,,
+2026-11-19T18:09:01.441Z,E09_DEGR_R02,NOTA_OPERADOR,E09D ESR +0.0100,,
+2026-11-19T18:34:47.194Z,E09_DEGR_R02,NOTA_OPERADOR,E09D ESR concluido; C1 -> BASE,,

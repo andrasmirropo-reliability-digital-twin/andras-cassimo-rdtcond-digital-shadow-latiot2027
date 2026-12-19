@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+review/out/
+data/experimental/raw_pi/
+data/experimental/processed/E10v2_run01_1hz.csv.gz
+data/experimental/twin_pi/
+out_repro/

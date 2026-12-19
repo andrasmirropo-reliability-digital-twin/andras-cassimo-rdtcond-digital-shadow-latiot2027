@@ -1,0 +1,206 @@
+# Configuração do gêmeo digital RDT-Cond (camada Edge: notebook da bancada ou Raspberry Pi 3 B+, hostname rdtcond-edge)
+# A supervisão (gerenciador) é o fluxo Node-RED em twin/nodered, que assina rdtcond/<DUT>/gemeo.
+# Uma plataforma, um DUT por vez (2026-10-31): 'perfil' escolhe o conversor ligado à bancada.
+#   universal  = placa universal (buck em DCM, IRF530 + MBR20100CT) — E09/E10 da dissertação (config abaixo, congelada)
+#   modulo300  = módulo comercial 300 W (TPS40057, 2× RU7088R) — estudo de caso; aplica 'perfis.modulo300' por cima
+# Trocar: twin/implantacao/pi/trocar_perfil.sh <perfil> (ou TROCAR_DUT.bat no notebook); os serviços reiniciam.
+operador: "Andras Horacio Cassimo"                 # gravado no run_manifest.json (a conta Linux do Pi chama-se pedro e não é o operador)
+perfil: universal
+dut_id: DUT01
+
+mqtt:
+  host: 127.0.0.1          # Mosquitto (ou twin/broker_local.py) no próprio computador Edge
+  port: 1883
+  tls: false
+  ca: null                 # TLS opcional (broker remoto): certificado da CA
+  cert: null               # certificado de cliente X.509, se o broker exigir
+  key: null
+  client_id: rdtcond-gemeo-DUT01
+  prefixo: rdtcond         # tópicos: rdtcond/DUT01/{telemetria, gemeo, gemeo/estado, comando}
+
+http:
+  host: 0.0.0.0
+  port: 8080
+  token: ""                # obrigatório quando o painel estiver exposto na internet (nuvem)
+  historico_max: 3600      # estados (1 Hz) mantidos em memória para o painel
+
+motor:
+  q_param: auto            # auto = valor escolhido em development (results/logs/E08_tuning.json)
+  dt_padrao_s: 0.1         # período nominal da telemetria (10 Hz na bancada)
+  publicar_hz: 1.0         # taxa do estado do gêmeo para painel e MQTT (o EKF roda em todas as amostras)
+  hr_mc_amostras: 200      # amostras para o IC95 do HR
+  ligado: {vin_min_v: 40.0, iout_min_a: 0.03}   # abaixo disso o conversor é tratado como desligado
+  canais_ampliados: false   # true SÓ no ensaio E09-D (INA228 nº3 + par Kelvin ligados; osc.modo: ampliada)
+  # σ a priori por canal (substituídos por config/sensors.yaml após a calibração do Guia, Seção 5.2)
+  sigma_padrao:
+    vin_v: 0.10
+    iin_a: 0.002
+    vout_v: 0.10
+    iout_a: 0.002
+    tcase_c: 0.10
+    tamb_c: 0.25
+    # configuração ampliada (só usados quando o canal existe; sem o INA228 nº3 e sem o osciloscópio em V_out nada muda):
+    vl_v: 3.0e-5           # ⟨V_L⟩ do INA228 nº3: offset ≤ 1 µV + polarização 2,5 nA × 10 kΩ do filtro RC (mais 0,5 % de I_out no EKF)
+    ripple_vpp_v: 0.005    # ripple de V_out no Hantek (CH1 em AC, limite de banda 20 MHz)
+
+armazenamento:
+  sqlite: data/experimental/twin/gemeo.sqlite
+  csv_dir: data/experimental/twin
+  gravar_cada: 1           # E09: 1 (todas as amostras). E10 (72–168 h a 10 Hz): 10, ou seja, grava 1 Hz;
+                           # o EKF continua processando todas as amostras e o bruto oficial é o da ponte
+
+alarmes:                   # Roteiro E09/E10 rev4, Seções 9 e 20 (limites de aborto) + diagnóstico do gêmeo
+  tcase_max_c: 70
+  iin_max_a: 0.35
+  vout_max_v: 47
+  razao_dcm_min: 0.6
+  delta_tcase_modelo_c: 5
+  nis_fator: 3
+  janela_nis_s: 60
+  latencia_max_s: 2
+  perda_max_pct: 1
+
+# ------------------------------------------------------------------------------------------------------------
+# Serviço de borda da bancada (twin/edge_bancada.py, no Raspberry Pi): instrumentos, intertravamento e comandos.
+# Publica rdtcond/<DUT>/painel (1 Hz) e rdtcond/<DUT>/osc/forma para o painel Node-RED (twin/nodered/flows_rdtcond_v2.json).
+bancada:
+  publicar_hz: 1.0
+  registro: {dir: data/experimental/bancada}       # BANCADA_AAAAMMDD.csv (1 Hz) e eventos_bancada.csv
+  rd6018:                                          # USB (CH340) — Modbus RTU
+    ativo: true
+    porta: /dev/rd6018                             # nome fixo pela porta USB física: twin/implantacao/pi/99-rdtcond.rules
+    baud: 115200
+    endereco: 1
+  atorch:                                          # modo e setpoint ajustados no painel da carga
+    ativo: true
+    transporte: hid                                # 2026-11-09: USB-C PC-USB pelo isolador ADuM3160 (decisão atorch_usb_hid_isolador_2026_11_09). ble (BW150_BLE, FFE0/FFE1: relatório FF 55 01 02 a 1 Hz; sem fio = sem laço de terra) | hid (USB-C PC-USB 0483:5750, só com isolador) | usb (serial 9600)
+    comandos_ble: false                            # liga/desliga pelo BLE (alternar FF 55 11 02 32) ainda não validado neste aparelho
+    porta_hid: /dev/atorch_hid                     # nome fixo criado por instalar_edge.sh (regra udev do hidraw 0483:5750)
+    isolado_usb: true                              # isolador USB (ADuM3160) no cabo: o GND da USB é o A− da carga; sem ele volte para false
+    comandos_usb: true                             # 2026-11-11: liga/desliga pela USB (55 05 01 25 01/00) CONFIRMADO pela corrente em até 4 s; sem confirmação o comando é dado como falho
+    periodo_s: 0.5
+    porta: /dev/atorch                             # só para transporte usb (serial)
+    baud: 9600
+    nome: "BW150"                                  # trecho do nome anunciado (BW150_BLE); ou fixe o endereço
+    endereco: null
+    modo: CR
+    r_cr_ohm: 228.0                                # deve ser igual ao ajustado na Atorch (config congelada)
+    limites: {p_max_w_acima_36v: 60, p_max_w_acima_80v: 45, nota: "etiqueta da placa; potência máxima do menu em 20 W"}
+  owon:                                            # BLE (FFF0/FFF4)
+    ativo: true                                    # redundância de Vout; sem leitura (ex.: sem pilhas) a referência de Vout passa para a Atorch
+    nome: "LILLIPUT"                               # 2026-11-12: o B33+ desta bancada anuncia "LILLIPUT" (fabricante), não "BDM"
+    endereco: "00:35:FF:D8:3B:B5"                  # conexão direta pelo endereço (busca por nome só se este falhar)
+    rotulo: "Vout no borne J2 (referência)"        # o que o multímetro está medindo na bancada
+    canal_edge: vout_v                             # canal do ESP32 comparado com o multímetro
+  osc:                                             # Hantek DSO2D15 (USB 049f:505e, USBTMC cru); CH1 = gate (pino G do IRF530, ponta 10×), CH2 = TP1 (SW)
+    ativo: true
+    driver: hantek                                 # hantek (pyusb) | tek (Tektronix, /dev/usbtmc0)
+    dispositivo: /dev/usbtmc0                      # só para driver tek
+    periodo_s: 2
+    forma_periodo_s: 4                             # 2026-11-11: 4 s (as medidas passaram a vir da forma de onda)
+    medidas_automaticas: false                     # false: tira a tabela de medidas da tela do Hantek (:MEASure:ENABle OFF); f_sw, D, VPP e VMAX vêm da forma de onda
+    forma_canal: CH2                               # só Tektronix/emulador; no Hantek a forma traz CH1, CH2 e V_GS do mesmo quadro
+    pontos: 600
+    rotulos: {CH1: "gate (G do IRF530)", CH2: "SW (TP1)", VGS: "V_GS = CH1 − CH2"}
+    medidas:                                       # itens do :MEASure:CHANnel<n>:ITEM? do Hantek (~0,3 s cada; exige :MEASure:ENABle ON)
+      - {nome: fsw_hz, canal: CH1, tipo: FREQuency}
+      - {nome: duty, canal: CH1, tipo: PDUTy, escala: 0.01}     # o Hantek devolve % (45,52 em 2026-11-10) → fração
+      - {nome: gate_max_v, canal: CH1, tipo: VMAX}
+      - {nome: sw_pk2pk_v, canal: CH2, tipo: VPP}
+      - {nome: sw_max_v, canal: CH2, tipo: VMAX}
+    # modo: referencia (CH1 = HIN, CH2 = SW, como no roteiro) | ampliada (CH1 vai para V_out em AC → ripple → ESR;
+    # f_sw e D passam a ser lidos no SW, CH2; VMIN do SW = indicador, fora do EKF). Trocar a ponta ANTES de mudar aqui.
+    modo: referencia
+    medidas_ampliada:
+      - {nome: ripple_vpp_v, canal: CH1, tipo: VPP}
+      - {nome: fsw_hz, canal: CH2, tipo: FREQuency}
+      - {nome: duty, canal: CH2, tipo: PDUTy, escala: 0.01}
+      - {nome: sw_pk2pk_v, canal: CH2, tipo: VPP}
+      - {nome: sw_max_v, canal: CH2, tipo: VMAX}
+      - {nome: sw_min_v, canal: CH2, tipo: VMIN}
+  termico:                                         # folhas de dados (IRF530: 175 °C; MBR20100CT: 150 °C) e roteiro
+    tj_max_mosfet_c: 175
+    tj_max_diodo_c: 150
+    tcase_aborto_c: 70
+  confiabilidade:
+    r_crit: 0.90                                   # B10 (10 % de falhas), critério usual em eletrônica de potência; decisions.csv r_crit_b10_2026_11_13. Vale no Pi só após o E10
+  comparacoes:
+    tol_pct: 2.0
+    owon_canal: vout_v                             # OWON × Vout; sem leitura do OWON, a mesma linha usa a Atorch como referência
+    fsw_hz: 100000
+    duty: 0.45
+    derivacoes: {r17_ohm: 68000, vf_r17_v: 0.0, r19_ohm: 40000, vf_led_v: 1.9}   # 2026-11-12: R19 trocado de 68 kΩ por 40 kΩ (CSV de decisões). R17 68 kΩ SEM LED = descarga do C4 antes do shunt nº1 (RD6018 mede a mais); LED3 pelo shunt nº2 (INA mede a mais)
+  intertravamento:                                 # age na fonte e na carga da bancada, nunca no controle do conversor
+    atuar: true
+    codigos_gemeo: [TCASE_MAX, IIN_MAX, VOUT_MAX, FORA_DCM]   # limites de aborto do roteiro (alarmes acima)
+    atorch_t_max_c: 80
+    sem_telemetria_s: 60
+    acao_sem_telemetria: alarme                    # alarme | desligar
+    instrumento_mudo_s: 15
+    atraso_carga_s: 5                              # a carga só sai depois que a fonte já desligou
+  comandos_remotos:
+    habilitado: true
+    exigir_telemetria_fresca_s: 10
+    rd6018: {saida: true, v_set: [0.0, 48.5], i_set: [0.0, 0.50]}
+    atorch: {carga: true, modo: [CR], setpoint: [100, 400], v_corte: [0, 30]}   # 2026-11-12: ajustes pela USB HID, só com a fonte desligada
+    bancada: {sequencias: true}                    # ligar tudo / desligar tudo na ordem segura (edge_bancada._sequencia)
+    programa: true                                 # programa de estresse (config/programa_estresse.yaml): iniciar/parar pelo painel
+    hantek: {habilitado: true, ciclo_s: 12}        # energia do Hantek pelo relé do ESP32 (firmware 1.11.0): cortar, religar e ciclo de 12 s com reconexão
+    osc:                                           # ajustes do Hantek pelo painel (lidos de volta no aparelho e registrados)
+      habilitado: true
+      faixas:
+        escala: [0.002, 100]                       # V/div já com o fator da ponta
+        offset: [-400, 400]                        # V
+        sonda: [1, 10]
+        acopl: [DC, AC, GND]
+        tela: null
+        base_tempo: [2.0e-9, 50]                   # s/div
+        atraso: [-1, 1]                            # s
+        trig_fonte: [CH1, CH2]
+        trig_nivel: [-100, 100]                    # V
+        trig_varredura: [AUTO, NORMal, SINGle]
+        aquisicao: [RUN, STOP]
+        autoset: null
+        gerador: ["ON", "OFF"]                    # saída do gerador interno (PWM do driver)
+        gerador_amp: [1.0, 3.5]                   # Vpp do PWM no HIN; o DDS do DSO2D15 não passa de ~3,5 V de pico (teste de 12/11)
+        gerador_offset: [0.5, 1.75]               # V; mantenha amp/2 = offset (pulso de 0 a amp, sem tensão negativa no HIN)
+
+# ------------------------------------------------------------------------------------------------------------
+# Perfis de DUT: só o que muda em relação à configuração base acima (mesclado por cima quando perfil = modulo300).
+# Mesmo ESP32, mesmo firmware e os MESMOS 6 canais da tese (Vin, Iin, Vout, Iout, T_case de M1, T_amb); sem termopar em M2.
+perfis:
+  modulo300:
+    dut_id: M300                                   # tópicos rdtcond/M300/... e registros separados do DUT01
+    mqtt: {client_id: rdtcond-gemeo-M300}
+    armazenamento: {sqlite: data/experimental/twin_M300/gemeo.sqlite, csv_dir: data/experimental/twin_M300}
+    motor:
+      ligado: {vin_min_v: 8.0, iout_min_a: 0.2}
+      sigma_padrao: {vin_v: 0.10, iin_a: 0.01, vout_v: 0.10, iout_a: 0.01, tcase_c: 0.5, tamb_c: 0.25, vl_v: 3.0e-5, ripple_vpp_v: 0.01}
+    alarmes:                                       # config/modulo_300W.yaml: Cout 35 V, RU7088R, CI até 125 °C
+      tcase_max_c: 80
+      iin_max_a: 6.0
+      vout_max_v: 30
+      delta_tcase_modelo_c: 8
+    bancada:
+      registro: {dir: data/experimental/bancada_M300}
+      atorch: {modo: CC, r_cr_ohm: null, limites: {p_max_w: 150, nota: "DL24 / BW150: 150 W"}}
+      owon: {rotulo: "Vout no borne OUT+ do módulo (referência)"}
+      osc:                                         # CH1 = nó SW (pino central de M2); garra no TP GND da portadora
+        forma_canal: CH1
+        medidas:
+          - {nome: fsw_hz, canal: CH1, tipo: FREQuency}
+          - {nome: duty, canal: CH1, tipo: PDUTy, escala: 0.01}
+          - {nome: sw_pk2pk_v, canal: CH1, tipo: VPP}
+          - {nome: sw_max_v, canal: CH1, tipo: VMAX}
+        medidas_ampliada:                          # CH1 continua no SW; CH2 em V_out (AC, 20 MHz): ripple → ESR
+          - {nome: ripple_vpp_v, canal: CH2, tipo: VPP}
+          - {nome: fsw_hz, canal: CH1, tipo: FREQuency}
+          - {nome: duty, canal: CH1, tipo: PDUTy, escala: 0.01}
+          - {nome: sw_pk2pk_v, canal: CH1, tipo: VPP}
+          - {nome: sw_max_v, canal: CH1, tipo: VMAX}
+          - {nome: sw_min_v, canal: CH1, tipo: VMIN}
+      termico: {tj_max_mosfet_c: 175, tj_max_diodo_c: 175, tcase_aborto_c: 80}
+      comparacoes: {fsw_hz: 150000, duty: null, derivacoes: {r17_ohm: null, r19_ohm: null}}
+      intertravamento: {codigos_gemeo: [TCASE_MAX, IIN_MAX, VOUT_MAX]}
+      comandos_remotos: {rd6018: {saida: true, v_set: [0.0, 40.0], i_set: [0.0, 6.0]}}
+
