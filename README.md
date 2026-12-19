@@ -4,7 +4,7 @@ Code, configuration, hashes and results behind the paper
 *"Verifying an Edge-Deployed Reliability Digital Shadow of a DC–DC Converter from Six Low-Rate IoT Channels: A 120-Hour Physical Evaluation"*
 (Cassimo, Kofuji, Ufuene, Gamero, Silva, Silva).
 
-> **Status:** the large raw files (about 1 GB, listed in `data/ZENODO_FILES.csv`) are being deposited on Zenodo; the DOI will be added here and in `CITATION.cff`. License: MIT (see `LICENSE`). *Resumo em português:* pacote do repositório do artigo; os dados brutos grandes ficam no Zenodo, aqui ficam código, configuração, hashes e resultados.
+> **Data:** the large raw files (about 1 GB, listed in `data/ZENODO_FILES.csv`) are on Zenodo: https://doi.org/10.5281/zenodo.25424855. License: MIT (see `LICENSE`). *Resumo em português:* pacote do repositório do artigo; os dados brutos grandes ficam no Zenodo, aqui ficam código, configuração, hashes e resultados.
 
 ## What is here and what is not
 
@@ -31,7 +31,7 @@ and the full online log (3.2 GB, only the reduced extract is released).
 Python ≥ 3.11 with `requirements.txt` (versions used: Python 3.13, numpy 2.5, pandas 3.0, scipy 1.18, PyYAML 6.0).
 
 ```bash
-# 1. get the files from Zenodo: raw E10 CSV -> data/experimental/raw_pi/, BANCADA_*.csv (reference instruments) -> data/experimental/bancada/; check the raw ones
+# 1. get the files from Zenodo (doi 10.5281/zenodo.25424855): raw E10 CSV -> data/experimental/raw_pi/, BANCADA_*.csv (reference instruments) -> data/experimental/bancada/; check the raw ones
 python tools/verify_raw.py data/experimental/raw_pi
 
 # 2. offline replay v2 (reference current, corrected UTC alignment): HR, NIS, bias, cold-vs-warm
