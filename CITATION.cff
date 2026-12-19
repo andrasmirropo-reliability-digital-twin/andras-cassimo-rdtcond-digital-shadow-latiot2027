@@ -12,4 +12,4 @@ authors:
 date-released: "YYYY-MM-DD"   # fill in at release
 repository-code: "https://github.com/andrasmirropo-reliability-digital-twin/andras-cassimo-rdtcond-digital-shadow-latiot2027"
 doi: "TO-BE-ADDED"            # Zenodo DOI
-license: "TO-BE-CHOSEN"
+license: MIT

@@ -4,7 +4,7 @@ Code, configuration, hashes and results behind the paper
 *"Verifying an Edge-Deployed Reliability Digital Shadow of a DC–DC Converter from Six Low-Rate IoT Channels: A 120-Hour Physical Evaluation"*
 (Cassimo, Kofuji, Ufuene, Gamero, Silva, Silva).
 
-> **Status:** public release for the paper above. The large raw files (about 1 GB, listed in `data/ZENODO_FILES.csv`) are being deposited on Zenodo; the DOI will be added here and in `CITATION.cff`. License: to be added by the authors. *Resumo em português:* pacote do repositório do artigo; os dados brutos grandes ficam no Zenodo, aqui ficam código, configuração, hashes e resultados.
+> **Status:** public release for the paper above. The large raw files (about 1 GB, listed in `data/ZENODO_FILES.csv`) are being deposited on Zenodo; the DOI will be added here and in `CITATION.cff`. License: MIT (see `LICENSE`). *Resumo em português:* pacote do repositório do artigo; os dados brutos grandes ficam no Zenodo, aqui ficam código, configuração, hashes e resultados.
 
 ## What is here and what is not
 
@@ -73,4 +73,4 @@ The run of `16_bench_analysis.py` is recorded in `REPRODUCTION_LOG.md`.
 
 ## Citation and license
 
-See `CITATION.cff`. **License: to be chosen by the authors before release.** Until then all rights are reserved.
+See `CITATION.cff`. Released under the MIT License (`LICENSE`).
